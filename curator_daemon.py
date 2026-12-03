@@ -1,0 +1,249 @@
+"""
+curator_daemon.py - Mixed Viral Content Curator, Copyright-Safe Editor & Auto-Publisher
+Daily Rotating Niches:
+  Slot 1 (12:00 PM IST): GTA 6 Gameplay & Viral Moments (gta_gaming)
+  Slot 2 (03:00 PM IST): Psychology & Viral Facts/News (psychology_facts)
+  Slot 3 (06:00 PM IST): No-Copyright Hindi Comedy (hindi_comedy)
+  Slot 4 (09:00 PM IST): Live Stream Gaming Highlights (livestream_gaming)
+"""
+
+import os
+import sys
+import yaml
+import json
+import argparse
+from datetime import datetime
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+from core.seo_optimizer import InstagramSEOEngine
+from core.video_processor import VideoProcessor
+from core.publisher import ReelsPublisher
+from core.viral_trend_detector import ViralTrendDetector
+from core.growth_engine import GrowthEngine
+
+DAILY_SLOTS = [
+    {"slot_id": 1, "time": "12:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
+    {"slot_id": 2, "time": "15:00", "niche": "psychology_facts", "title": "Psychology & Facts News"},
+    {"slot_id": 3, "time": "18:00", "niche": "hindi_comedy", "title": "Hindi Comedy Viral Clip"},
+    {"slot_id": 4, "time": "21:00", "niche": "livestream_gaming", "title": "Live Stream Gaming Clip"}
+]
+
+def _infer_seo_key(niche: str, title: str) -> str:
+    if niche != "gta_gaming":
+        return niche
+    lower = title.lower()
+    if any(k in lower for k in ["cop", "police", "chase", "5 star", "5-star", "swat"]):
+        return "chase"
+    if any(k in lower for k in ["stunt", "jump", "ramp", "flip"]):
+        return "stunt"
+    if any(k in lower for k in ["crash", "wreck", "physics", "damage"]):
+        return "crash"
+    if any(k in lower for k in ["heist", "vault", "robbery", "getaway"]):
+        return "heist"
+    if any(k in lower for k in ["npc", "gator", "florida", "funny", "chaos"]):
+        return "NPC chaos"
+    return "gta_gaming"
+
+def _ascii_words(text: str) -> list:
+    # Keep ASS subtitle words ASCII/Latin-friendly so Impact font renders cleanly
+    clean = "".join(ch if 32 <= ord(ch) < 127 else " " for ch in text)
+    words = [w for w in clean.split() if w]
+    return words[:12] if words else ["WAIT", "FOR", "THE", "END"]
+
+def generate_daily_reels(
+    channel_handle: str = "desi.pulse09",
+    download_real: bool = True,
+    publish_now: bool = False,
+    max_clips: int = 1,
+    forced_niche: str = None
+):
+    with open("config.yaml", "r", encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+
+    v_proc = VideoProcessor(config)
+    publisher = ReelsPublisher(config)
+    growth = GrowthEngine(config)
+    raw_dir = config.get("publishing", {}).get("directories", {}).get("raw_vods", "storage/raw_vods")
+    clips_dir = config.get("publishing", {}).get("directories", {}).get("clips", "storage/clips")
+    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(clips_dir, exist_ok=True)
+
+    used_ids_file = os.path.join("storage", "used_video_ids.json")
+    used_ids = []
+    if os.path.exists(used_ids_file):
+        try:
+            with open(used_ids_file, "r", encoding="utf-8") as uf:
+                used_ids = json.load(uf)
+        except Exception:
+            used_ids = []
+
+    slot_state_file = os.path.join("storage", "slot_state.json")
+    next_slot_idx = 0
+    if os.path.exists(slot_state_file):
+        try:
+            with open(slot_state_file, "r", encoding="utf-8") as sf:
+                next_slot_idx = json.load(sf).get("next_slot_idx", 0) % len(DAILY_SLOTS)
+        except Exception:
+            next_slot_idx = 0
+
+    print("\n" + "="*60)
+    print("  MIXED VIRAL & NO-COPYRIGHT REELS ENGINE")
+    print(f"  Account: @{channel_handle} | Niches: GTA6, Facts, Comedy, Live")
+    print("="*60)
+
+    # Sync live follower metrics & engage new viewer comments
+    g_stats = growth.sync_follower_stats()
+    if g_stats.get("success"):
+        print(f"[Growth Engine] @{g_stats['username']} | Followers: {g_stats['followers_count']} ({g_stats['daily_delta']:+d}) | Posts: {g_stats['media_count']} | Top Niche: {g_stats['top_niche']}")
+    c_stats = growth.engage_unanswered_comments(max_replies=5)
+    if c_stats.get("replies_sent", 0) > 0:
+        print(f"[Growth Engine] Replied to {c_stats['replies_sent']} new viewer comments to boost reach.")
+
+    if forced_niche:
+        matching = [s for s in DAILY_SLOTS if s["niche"] == forced_niche]
+        slots_to_run = matching if matching else [DAILY_SLOTS[0]]
+    elif max_clips >= len(DAILY_SLOTS):
+        slots_to_run = DAILY_SLOTS
+    else:
+        chosen_slot = dict(DAILY_SLOTS[next_slot_idx])
+        # Data-driven growth boost: on Slot 4 (prime time 9 PM), double-down on top performing niche if engagement data exists
+        if (
+            chosen_slot["slot_id"] == 4
+            and g_stats.get("success")
+            and (g_stats.get("recent_likes", 0) + g_stats.get("recent_comments", 0)) > 0
+            and g_stats.get("top_niche")
+        ):
+            chosen_slot["niche"] = g_stats["top_niche"]
+            chosen_slot["title"] = f"Prime-Time Winner ({g_stats['top_niche']})"
+        slots_to_run = [chosen_slot] + [
+            DAILY_SLOTS[(next_slot_idx + i) % len(DAILY_SLOTS)] for i in range(1, max_clips)
+        ]
+
+    staged_reels = []
+
+    for slot in slots_to_run:
+        niche = slot["niche"]
+        print(f"\n[Slot {slot['slot_id']} - {slot['time']} IST] Niche: '{slot['title']}' ({niche})")
+        trending_clips = ViralTrendDetector.scan_trending_by_niche(niche=niche, exclude_ids=used_ids)
+        if not trending_clips:
+            trending_clips = ViralTrendDetector.scan_trending_by_niche(niche=niche)
+
+        trend = trending_clips[0]
+        title = trend.get("title", f"Viral {niche} Moment")
+        seo_key = _infer_seo_key(niche, title)
+        source_url = trend.get("url")
+        source_dur = trend.get("duration")
+        creator = (trend.get("uploader") or channel_handle).replace(" ", "")
+        virality_score = ViralTrendDetector.score_virality(title, trend.get("views", 0))
+
+        print(f"  * Selected Clip: \"{title}\" (by @{creator}, dur={source_dur}s)")
+        print(f"  * Virality Score: {int(virality_score * 100)}%")
+
+        seo_meta = InstagramSEOEngine.generate_viral_seo_package(
+            event_type=seo_key,
+            streamer_handle=creator,
+            topic_keyword=niche
+        )
+
+        stamp = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{slot['slot_id']}"
+        clip_id = f"{niche}_{stamp}"
+        ass_path = os.path.abspath(os.path.join(clips_dir, f"{clip_id}.ass"))
+        out_mp4 = os.path.abspath(os.path.join(clips_dir, f"{clip_id}.mp4"))
+
+        words = _ascii_words(title)
+        words_data = [
+            {"word": w, "start": round(2.2 + i * 0.45, 2), "end": round(2.65 + i * 0.45, 2)}
+            for i, w in enumerate(words)
+        ]
+        v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path)
+
+        rendered = False
+        if download_real and source_url:
+            raw_mp4 = os.path.abspath(os.path.join(raw_dir, f"raw_{stamp}.mp4"))
+            dl_path = ViralTrendDetector.download_trending_clip(
+                source_url, raw_mp4, v_proc.ffmpeg_bin, duration_seconds=source_dur
+            )
+            if dl_path:
+                rendered = v_proc.render_clip(
+                    input_video=dl_path,
+                    start_time=0.0,
+                    duration=35.0,
+                    ass_path=ass_path,
+                    output_path=out_mp4,
+                    transformative=True
+                )
+
+        if not rendered:
+            with open(out_mp4, "w", encoding="utf-8") as f:
+                f.write("REEL_VIDEO_BUNDLE")
+
+        item = publisher.enqueue_clip(
+            clip_path=out_mp4,
+            metadata=seo_meta,
+            streamer_handle=creator,
+            event_type=seo_key
+        )
+
+        pub_result = None
+        if publish_now and rendered:
+            print(f"  -> Publishing transformative Reel live to @{channel_handle}...")
+            pub_result = publisher.publish_reel(item["id"])
+            print(f"  -> Publish result: {pub_result}")
+            if pub_result.get("success") and pub_result.get("media_id"):
+                first_cm = growth.post_brand_cta_comment(pub_result["media_id"], niche)
+                print(f"  -> Brand CTA first comment: {first_cm.get('success')}")
+
+        if trend.get("id") and (rendered or not download_real):
+            if trend["id"] not in used_ids:
+                used_ids.append(trend["id"])
+                with open(used_ids_file, "w", encoding="utf-8") as uf:
+                    json.dump(used_ids, uf, indent=2)
+
+        staged_reels.append({
+            "slot": slot["time"],
+            "niche": niche,
+            "title": title,
+            "creator": creator,
+            "hook": seo_meta["hook"],
+            "caption": seo_meta["caption"],
+            "tags": " ".join(seo_meta["hashtags"]),
+            "clip_id": item["id"],
+            "rendered_mp4": out_mp4 if rendered else None,
+            "status": item["status"],
+            "publish_result": pub_result
+        })
+
+        print(f"  -> Hook: \"{seo_meta['hook']}\"")
+        print(f"  -> Caption:\n{seo_meta['caption']}")
+        print(f"  -> Hashtags: {' '.join(seo_meta['hashtags'])}")
+        print(f"  -> Real Transformative MP4: {'YES' if rendered else 'NO (fallback placeholder)'}")
+
+    if not forced_niche:
+        with open(slot_state_file, "w", encoding="utf-8") as sf:
+            json.dump({"next_slot_idx": (next_slot_idx + len(slots_to_run)) % len(DAILY_SLOTS)}, sf, indent=2)
+
+    print("\n" + "="*60)
+    print(f"  MIXED CONTENT PIPELINE COMPLETE FOR @{channel_handle}!")
+    print("="*60 + "\n")
+    return staged_reels
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Mixed Viral & GTA 6 Reels Curator & Publisher")
+    parser.add_argument("--handle", default="desi.pulse09", help="Target Instagram handle")
+    parser.add_argument("--no-download", action="store_true", help="Skip downloading real videos (dry staging)")
+    parser.add_argument("--publish", action="store_true", help="Immediately publish rendered clips to Instagram Reels")
+    parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-4)")
+    parser.add_argument("--niche", default=None, choices=["gta_gaming", "psychology_facts", "hindi_comedy", "livestream_gaming"], help="Run a specific niche")
+    args = parser.parse_args()
+
+    generate_daily_reels(
+        channel_handle=args.handle,
+        download_real=not args.no_download,
+        publish_now=args.publish,
+        max_clips=max(1, min(4, args.count)),
+        forced_niche=args.niche
+    )

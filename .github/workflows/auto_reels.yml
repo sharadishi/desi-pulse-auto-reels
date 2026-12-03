@@ -1,0 +1,74 @@
+name: 24x7 Auto Reels Cloud Publisher
+
+on:
+  schedule:
+    # IST = UTC + 5:30 -> 12:00 PM, 3:00 PM, 6:00 PM, 9:00 PM IST
+    - cron: '30 6 * * *'
+    - cron: '30 9 * * *'
+    - cron: '30 12 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+    inputs:
+      niche:
+        description: 'Optional niche override (leave empty for auto-rotation)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  curate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js (for yt-dlp YouTube extraction)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install FFmpeg and subtitle fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Prepare cloud configuration
+        run: cp config.cloud.yaml config.yaml
+
+      - name: Run unit tests
+        run: python -m unittest test_pipeline.py
+
+      - name: Curate, Transform & Publish Reel to @desi.pulse09
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+        run: |
+          if [ -n "${{ github.event.inputs.niche }}" ]; then
+            python curator_daemon.py --count 1 --niche "${{ github.event.inputs.niche }}" --publish
+          else
+            python curator_daemon.py --count 1 --publish
+          fi
+
+      - name: Persist rotation & growth state back to repo
+        run: |
+          git config user.name "AutoReels Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f storage/used_video_ids.json storage/slot_state.json storage/growth_stats.json storage/replied_comments.json storage/review_queue/queue_state.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update reels rotation & growth stats [skip ci]"
+            git push
+          fi

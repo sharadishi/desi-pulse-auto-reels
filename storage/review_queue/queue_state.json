@@ -1,0 +1,117 @@
+{
+  "total_reviewed": 5,
+  "hands_off_mode": true,
+  "queue": [
+    {
+      "id": "clip_1796321053_1",
+      "clip_path": "storage/clips/test_0.mp4",
+      "metadata": {
+        "hook": "Test Hook",
+        "caption": "Test Caption",
+        "caption_length": 12,
+        "hashtags": []
+      },
+      "streamer_handle": "Streamer0",
+      "event_type": "chase",
+      "created_at": "2026-12-03T23:34:13.516642",
+      "status": "APPROVED"
+    },
+    {
+      "id": "clip_1796321053_2",
+      "clip_path": "storage/clips/test_1.mp4",
+      "metadata": {
+        "hook": "Test Hook",
+        "caption": "Test Caption",
+        "caption_length": 12,
+        "hashtags": []
+      },
+      "streamer_handle": "Streamer1",
+      "event_type": "chase",
+      "created_at": "2026-12-03T23:34:13.517215",
+      "status": "APPROVED"
+    },
+    {
+      "id": "clip_1796321053_3",
+      "clip_path": "storage/clips/test_2.mp4",
+      "metadata": {
+        "hook": "Test Hook",
+        "caption": "Test Caption",
+        "caption_length": 12,
+        "hashtags": []
+      },
+      "streamer_handle": "Streamer2",
+      "event_type": "chase",
+      "created_at": "2026-12-03T23:34:13.517787",
+      "status": "APPROVED"
+    },
+    {
+      "id": "clip_1796321053_4",
+      "clip_path": "storage/clips/test_3.mp4",
+      "metadata": {
+        "hook": "Test Hook",
+        "caption": "Test Caption",
+        "caption_length": 12,
+        "hashtags": []
+      },
+      "streamer_handle": "Streamer3",
+      "event_type": "chase",
+      "created_at": "2026-12-03T23:34:13.518452",
+      "status": "APPROVED"
+    },
+    {
+      "id": "clip_1796321053_5",
+      "clip_path": "storage/clips/test_4.mp4",
+      "metadata": {
+        "hook": "Test Hook",
+        "caption": "Test Caption",
+        "caption_length": 12,
+        "hashtags": []
+      },
+      "streamer_handle": "Streamer4",
+      "event_type": "chase",
+      "created_at": "2026-12-03T23:34:13.519230",
+      "status": "APPROVED"
+    },
+    {
+      "id": "clip_1796321053_6",
+      "clip_path": "storage/clips/test_6.mp4",
+      "metadata": {
+        "hook": "Auto Hook",
+        "caption": "Auto Caption",
+        "caption_length": 12,
+        "hashtags": []
+      },
+      "streamer_handle": "Streamer6",
+      "event_type": "combat",
+      "created_at": "2026-12-03T23:34:13.523627",
+      "status": "READY_FOR_SCHEDULE"
+    },
+    {
+      "id": "clip_1796321063_7",
+      "clip_path": "C:\\Users\\Sharad\\automation\\storage\\clips\\gta_gaming_20261203_233423_1.mp4",
+      "metadata": {
+        "hook": "GTA 6 Vice City 5-Star Cops",
+        "caption": "GTA 6 Vice City police chase is insane!\nVia @Creator | @desi.pulse09\nComment 'GTA6' for map & follow!",
+        "caption_length": 101,
+        "hashtags": [
+          "#GTA6",
+          "#GTAVI",
+          "#GTA6Gameplay",
+          "#ViceCity",
+          "#GTA6Clips"
+        ],
+        "full_post": "GTA 6 Vice City police chase is insane!\nVia @Creator | @desi.pulse09\nComment 'GTA6' for map & follow!\n\n#GTA6 #GTAVI #GTA6Gameplay #ViceCity #GTA6Clips",
+        "seo_keywords": [
+          "gta_gaming",
+          "chase",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "Creator",
+      "event_type": "chase",
+      "created_at": "2026-12-03T23:34:23.962769",
+      "status": "READY_FOR_SCHEDULE"
+    }
+  ]
+}

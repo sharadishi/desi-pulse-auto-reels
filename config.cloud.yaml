@@ -1,0 +1,58 @@
+ai_backend:
+  provider: openrouter
+  model: meta-llama/llama-3.3-70b-instruct
+  openrouter_api_key: ''
+  ollama_host: http://localhost:11434
+event_detector:
+  plugin_name: ColinGPT9/Grand-Theft-Auto-6-Clips-Kitty-Plugin
+  supported_events:
+  - chase
+  - crash
+  - stunt
+  - heist
+  - combat
+  - NPC chaos
+  - streamer reaction
+  min_confidence: 0.7
+video_processing:
+  min_duration_seconds: 20
+  max_duration_seconds: 55
+  target_resolution:
+  - 1080
+  - 1920
+  layout: transformative_reel
+  hook_duration_seconds: 2.0
+  captions:
+    font_name: Impact
+    font_size: 24
+    primary_color: '&H00FFFFFF'
+    highlight_color: '&H0000FFFF'
+    outline_color: '&H00000000'
+    outline_width: 3
+    margin_v: 420
+    max_words_per_line: 4
+input_automation:
+  watched_channels: []
+  poll_interval_minutes: 30
+publishing:
+  platform: instagram_reels
+  review_first_count: 0
+  auto_publish_after_review: true
+  posting_schedule:
+  - '12:00'
+  - '15:00'
+  - '18:00'
+  - '21:00'
+  content_mix:
+  - gta_gaming
+  - psychology_facts
+  - hindi_comedy
+  - livestream_gaming
+  instagram_api:
+    access_token: ''
+    instagram_account_id: ''
+  directories:
+    raw_vods: storage/raw_vods
+    clips: storage/clips
+    review_queue: storage/review_queue
+    published: storage/published

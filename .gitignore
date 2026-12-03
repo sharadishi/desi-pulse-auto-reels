@@ -1,0 +1,15 @@
+# Secrets & local machine config (never push raw tokens to GitHub)
+config.yaml
+.env
+
+# Large rendered media & temp logs
+storage/raw_vods/
+storage/clips/*.mp4
+storage/clips/*.ass
+storage/daemon_logs.txt
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+venv/
