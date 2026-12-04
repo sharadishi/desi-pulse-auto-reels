@@ -171,17 +171,18 @@ def generate_daily_reels(
                     {"word": w, "start": round(2.2 + i * 0.45, 2), "end": round(2.65 + i * 0.45, 2)}
                     for i, w in enumerate(words)
                 ]
-                v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path)
+                v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path, clip_duration=18.0)
 
                 raw_mp4 = os.path.abspath(os.path.join(raw_dir, f"raw_{stamp}_{cand_idx}.mp4"))
                 dl_path = ViralTrendDetector.download_trending_clip(
                     c_url, raw_mp4, v_proc.ffmpeg_bin, duration_seconds=trend.get("duration")
                 )
                 if dl_path:
+                    # 18-second high-loop duration maximizes completion rate & Explore reach
                     rendered = v_proc.render_clip(
                         input_video=dl_path,
                         start_time=0.0,
-                        duration=35.0,
+                        duration=18.0,
                         ass_path=ass_path,
                         output_path=out_mp4,
                         transformative=True

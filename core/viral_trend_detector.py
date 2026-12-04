@@ -26,7 +26,8 @@ class ViralTrendDetector:
         "review", "explained", "shorts channel", "using claude", "using ai",
         "how i made", "subscribers", "monetization", "faceless", "channel ideas",
         "algorithm", "views hack", "step-by-step", "kaha se laye", "grow a",
-        "make viral", "netflix", "t-series", "sony music", "zeetv", "official music video"
+        "make viral", "netflix", "t-series", "sony music", "zeetv", "official music video",
+        "sexy", "hot video", "18+", "nude", "kiss", "ringtone", "bhojpuri", "status video"
     ]
 
     # Niche-specific search URLs:
@@ -223,6 +224,9 @@ class ViralTrendDetector:
             cmd.extend(["--download-sections", "*00:00:12-00:00:52"])
         if shutil.which("node"):
             cmd.extend(["--js-runtimes", "node"])
+        cookies_path = os.getenv("YOUTUBE_COOKIES_FILE") or os.path.join("storage", "youtube_cookies.txt")
+        if "dailymotion.com" not in url and os.path.exists(cookies_path) and os.path.getsize(cookies_path) > 50:
+            cmd.extend(["--cookies", cookies_path])
         if ffmpeg_bin and os.path.exists(ffmpeg_bin):
             cmd.extend(["--ffmpeg-location", ffmpeg_bin])
         cmd.append(url)

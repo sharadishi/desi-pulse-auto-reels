@@ -86,14 +86,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
         events = []
 
-        # 1. First 2 seconds Hook event
-        hook_end = f"0:00:{int(self.hook_duration):02d}.00"
-        events.append(f"Dialogue: 1,0:00:00.00,{hook_end},HookBanner,,0,0,0,,{{\\an8\\fad(100,300)}}[ {hook_text.upper()} ]")
+        # 1. First 3.5 seconds Hook event
+        hook_end_s = max(3.0, min(4.0, self.hook_duration + 1.5))
+        hook_end = self._format_timestamp(hook_end_s)
+        events.append(f"Dialogue: 1,0:00:00.00,{hook_end},HookBanner,,0,0,0,,{{\\an8\\fad(100,250)}}[ {hook_text.upper()} ]")
 
-        # 2. Persistent subtle @handle watermark + final 4s Follow CTA
-        full_end_ass = self._format_timestamp(max(6.0, clip_duration))
-        cta_start_ass = self._format_timestamp(max(3.0, clip_duration - 4.0))
+        # 2. Persistent subtle @handle watermark + mid-video retention prompt + final 4s Follow CTA
+        dur = max(8.0, clip_duration)
+        full_end_ass = self._format_timestamp(dur)
+        cta_start_ass = self._format_timestamp(max(4.0, dur - 4.0))
         events.append(f"Dialogue: 2,0:00:00.00,{full_end_ass},Watermark,,0,0,0,,@{handle_clean}")
+        if dur >= 12.0:
+            mid_start = self._format_timestamp(round(dur * 0.42, 2))
+            mid_end = self._format_timestamp(round(dur * 0.65, 2))
+            events.append(f"Dialogue: 2,{mid_start},{mid_end},FollowCTA,,0,0,0,,{{\\fad(150,150)}}WAIT FOR THE ENDING...")
         events.append(f"Dialogue: 2,{cta_start_ass},{full_end_ass},FollowCTA,,0,0,0,,{{\\fad(200,200)}}FOLLOW @{handle_clean} FOR DAILY DROPS!")
 
         # 2. Word-synced subtitles

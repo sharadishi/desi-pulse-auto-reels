@@ -1,6 +1,7 @@
 # Secrets & local machine config (never push raw tokens to GitHub)
 config.yaml
 .env
+storage/youtube_cookies.txt
 
 # Large rendered media & temp logs
 storage/raw_vods/

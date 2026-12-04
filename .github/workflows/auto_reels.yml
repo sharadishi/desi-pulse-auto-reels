@@ -56,12 +56,17 @@ jobs:
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          YOUTUBE_COOKIES_TEXT: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
+          if [ -n "$YOUTUBE_COOKIES_TEXT" ]; then
+            printf '%s' "$YOUTUBE_COOKIES_TEXT" > storage/youtube_cookies.txt
+          fi
           if [ -n "${{ github.event.inputs.niche }}" ]; then
             python curator_daemon.py --count 1 --niche "${{ github.event.inputs.niche }}" --publish
           else
             python curator_daemon.py --count 1 --publish
           fi
+          rm -f storage/youtube_cookies.txt
 
       - name: Persist rotation & growth state back to repo
         run: |
