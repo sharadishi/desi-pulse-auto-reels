@@ -147,16 +147,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             escaped_ass = ass_path.replace("\\", "/").replace(":", "\\:")
 
         if self.layout == "transformative_reel" or transformative:
-            tempo_prefix = "setpts=0.96*PTS," if transformative else ""
+            tempo_prefix = "setpts=PTS/1.04," if transformative else ""
             color_filter = ",eq=contrast=1.06:saturation=1.12:brightness=0.01" if transformative else ""
             filter_complex = (
-                f"[0:v]{tempo_prefix}split=2[vbg][vfg];"
-                "[vbg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6[bg];"
-                f"[vfg]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350{color_filter}[fg];"
-                "[bg][fg]overlay=(W-w)/2:(H-h)/2[stacked]"
+                f"[0:v]{tempo_prefix}fps=30,split=2[vbg][vfg];"
+                "[vbg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,setsar=1[bg];"
+                f"[vfg]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350{color_filter},setsar=1[fg];"
+                "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[stacked]"
             )
             if escaped_ass:
-                filter_complex += f";[stacked]ass='{escaped_ass}'[outv]"
+                filter_complex += f";[stacked]ass='{escaped_ass}',setsar=1[outv]"
                 v_map = "[outv]"
             else:
                 v_map = "[stacked]"
@@ -191,14 +191,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if has_audio:
             cmd.extend(["-map", "0:a?"])
             if transformative:
-                cmd.extend(["-af", "atempo=1.04,loudnorm=I=-14:TP=-1.5:LRA=11"])
-            cmd.extend(["-c:a", "aac", "-b:a", "192k", "-ar", "44100"])
+                cmd.extend(["-af", "atempo=1.04,aresample=async=1:first_pts=0"])
+            cmd.extend(["-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2"])
 
         cmd.extend([
             "-c:v", "libx264",
+            "-profile:v", "high",
+            "-level", "4.0",
             "-preset", "veryfast",
-            "-crf", "22",
+            "-crf", "23",
+            "-r", "30",
+            "-g", "60",
+            "-keyint_min", "60",
             "-pix_fmt", "yuv420p",
+            "-shortest",
             "-movflags", "+faststart",
             output_path
         ])

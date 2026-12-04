@@ -170,33 +170,39 @@ class ReelsPublisher:
                 if not creation_id:
                     return {"success": False, "error": f"Container creation failed: {c_data}"}
             else:
-                # Step 1: Initialize Resumable Upload Session for local MP4
-                init_payload = {
-                    "media_type": "REELS",
-                    "upload_type": "resumable",
-                    "caption": caption,
-                    "share_to_feed": "true",
-                    "access_token": self.access_token
-                }
-                c_res = requests.post(container_url, data=init_payload, timeout=30)
-                c_data = c_res.json()
-                creation_id = c_data.get("id")
-                upload_uri = c_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v19.0/{creation_id}"
-                if not creation_id:
-                    return {"success": False, "error": f"Resumable container init failed: {c_data}"}
-
-                # Step 2: Stream local MP4 bytes to rupload.facebook.com
+                # Step 1 & 2: Initialize Resumable Upload Session & stream local MP4 (with 1 retry on transient Meta errors)
                 file_size = os.path.getsize(local_path)
-                print(f"[Publisher] Uploading {file_size / (1024*1024):.2f} MB to Meta rupload ({creation_id})...")
-                upload_headers = {
-                    "Authorization": f"OAuth {self.access_token}",
-                    "offset": "0",
-                    "file_size": str(file_size),
-                    "Content-Type": "application/octet-stream"
-                }
-                with open(local_path, "rb") as vf:
-                    up_res = requests.post(upload_uri, headers=upload_headers, data=vf, timeout=300)
-                up_data = up_res.json()
+                creation_id = None
+                up_data = {}
+                for attempt in range(2):
+                    init_payload = {
+                        "media_type": "REELS",
+                        "upload_type": "resumable",
+                        "caption": caption,
+                        "share_to_feed": "true",
+                        "access_token": self.access_token
+                    }
+                    c_res = requests.post(container_url, data=init_payload, timeout=30)
+                    c_data = c_res.json()
+                    creation_id = c_data.get("id")
+                    upload_uri = c_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v19.0/{creation_id}"
+                    if not creation_id:
+                        return {"success": False, "error": f"Resumable container init failed: {c_data}"}
+
+                    print(f"[Publisher] Uploading {file_size / (1024*1024):.2f} MB to Meta rupload ({creation_id}) [try {attempt+1}]...")
+                    upload_headers = {
+                        "Authorization": f"OAuth {self.access_token}",
+                        "offset": "0",
+                        "file_size": str(file_size),
+                        "Content-Type": "video/mp4"
+                    }
+                    with open(local_path, "rb") as vf:
+                        up_res = requests.post(upload_uri, headers=upload_headers, data=vf, timeout=300)
+                    up_data = up_res.json()
+                    if up_data.get("success", False):
+                        break
+                    time.sleep(3)
+
                 if not up_data.get("success", False):
                     return {"success": False, "error": f"Binary upload failed: {up_data}"}
 

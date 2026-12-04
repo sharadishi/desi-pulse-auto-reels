@@ -95,7 +95,9 @@ class TestGTA6Pipeline(unittest.TestCase):
 
     def test_publisher_review_first_queue(self):
         """Test the 5-clip review-first queue threshold and transition to hands-off posting."""
-        publisher = ReelsPublisher(self.config)
+        test_cfg = dict(self.config)
+        test_cfg["publishing"] = dict(self.config.get("publishing", {}), review_first_count=5)
+        publisher = ReelsPublisher(test_cfg)
         # Preserve existing queue_state.json so tests never overwrite production state
         state_backup = None
         if os.path.exists(publisher.state_file):
