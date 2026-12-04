@@ -51,6 +51,52 @@ class ViralTrendDetector:
         ]
     }
 
+    DAILYMOTION_QUERIES = {
+        "gta_gaming": ["GTA+6+gameplay", "GTA+6+police+chase+stunt"],
+        "livestream_gaming": ["gaming+funny+moments", "GTA+funny+moments"],
+        "hindi_comedy": ["hindi+comedy+funny", "desi+comedy+shorts"],
+        "psychology_facts": ["psychology+facts+hindi", "amazing+facts+hindi"]
+    }
+
+    @classmethod
+    def scan_dailymotion_by_niche(
+        cls,
+        niche: str = "gta_gaming",
+        exclude_ids: Optional[List[str]] = None
+    ) -> List[Dict[str, Any]]:
+        """Cloud-safe Dailymotion fallback scanner (works from datacenter IPs without bot blocks)."""
+        import random
+        import requests
+        exclude_set = set(exclude_ids or [])
+        queries = cls.DAILYMOTION_QUERIES.get(niche, cls.DAILYMOTION_QUERIES["gta_gaming"])
+        q = random.choice(queries)
+        results = []
+        try:
+            r = requests.get(
+                f"https://api.dailymotion.com/videos?search={q}&fields=id,title,duration,url,owner.username,views_total&limit=8&sort=relevance&longer_than=0.25&shorter_than=3",
+                timeout=15
+            ).json()
+            for item in r.get("list", []):
+                vid_id = f"dm_{item.get('id')}"
+                title = item.get("title", "")
+                if not item.get("id") or vid_id in exclude_set:
+                    continue
+                if any(bad in title.lower() for bad in cls.EXCLUDED_TITLE_TERMS):
+                    continue
+                results.append({
+                    "id": vid_id,
+                    "niche": niche,
+                    "title": title,
+                    "url": item.get("url") or f"https://www.dailymotion.com/video/{item['id']}",
+                    "views": item.get("views_total") or 0,
+                    "duration": item.get("duration") or 30,
+                    "uploader": item.get("owner.username") or "Creator",
+                    "source": "dailymotion"
+                })
+        except Exception as e:
+            print(f"[ViralTrendDetector] Dailymotion scan fallback ({niche}): {e}")
+        return results
+
     @classmethod
     def scan_trending_by_niche(
         cls,
@@ -59,7 +105,7 @@ class ViralTrendDetector:
     ) -> List[Dict[str, Any]]:
         """
         Scans viral / no-copyright clips for a given niche using YouTube Creative Commons
-        and short-form filters, excluding tutorials, copyrighted labels, and used video IDs.
+        and short-form filters, plus cloud-safe Dailymotion fallbacks.
         """
         import sys
         import random
@@ -73,7 +119,7 @@ class ViralTrendDetector:
             "yt_dlp",
             "--dump-json",
             "--flat-playlist",
-            "--playlist-end", "10",
+            "--playlist-end", "6",
             "--no-warnings",
             target_url
         ]
@@ -104,13 +150,19 @@ class ViralTrendDetector:
                             "url": vid_url,
                             "views": data.get("view_count") or 0,
                             "duration": dur,
-                            "uploader": data.get("uploader") or data.get("channel") or "Creator"
+                            "uploader": data.get("uploader") or data.get("channel") or "Creator",
+                            "source": "youtube"
                         })
                     except json.JSONDecodeError:
                         continue
             results.sort(key=lambda x: (1 if 20 <= (x.get("duration") or 0) <= 180 else 0, x.get("views") or 0), reverse=True)
         except Exception as e:
             print(f"[ViralTrendDetector] Online scan fallback ({niche}): {e}")
+
+        # Keep top 3 YouTube candidates, then append cloud-safe Dailymotion fallbacks
+        results = results[:3]
+        dm_results = cls.scan_dailymotion_by_niche(niche, exclude_ids=exclude_ids)
+        results.extend(dm_results[:4])
 
         if not results:
             fallbacks = {
@@ -167,7 +219,7 @@ class ViralTrendDetector:
             "--merge-output-format", "mp4",
             "-o", output_path,
         ]
-        if duration_seconds and duration_seconds > 65:
+        if duration_seconds and duration_seconds > 65 and "dailymotion.com" not in url:
             cmd.extend(["--download-sections", "*00:00:12-00:00:52"])
         if shutil.which("node"):
             cmd.extend(["--js-runtimes", "node"])
