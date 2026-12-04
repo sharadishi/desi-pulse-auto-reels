@@ -222,6 +222,35 @@
       "event_type": "hindi_comedy",
       "created_at": "2026-12-04T18:24:46.729586",
       "status": "READY_FOR_SCHEDULE"
+    },
+    {
+      "id": "clip_1796409205_12",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/gta_gaming_20261204_183256_4.mp4",
+      "metadata": {
+        "hook": "GTA 6 Viral Gameplay Moment",
+        "caption": "GTA 6 gameplay realism is next level!\nVia @Denilsoncwb | @desi.pulse09\nComment 'GTA6' & follow daily!",
+        "caption_length": 101,
+        "hashtags": [
+          "#GTA6",
+          "#GTAVI",
+          "#GTA6Clips",
+          "#ViceCity",
+          "#GamingReels"
+        ],
+        "full_post": "GTA 6 gameplay realism is next level!\nVia @Denilsoncwb | @desi.pulse09\nComment 'GTA6' & follow daily!\n\n#GTA6 #GTAVI #GTA6Clips #ViceCity #GamingReels",
+        "seo_keywords": [
+          "gta_gaming",
+          "gta_gaming",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "Denilsoncwb",
+      "event_type": "gta_gaming",
+      "created_at": "2026-12-04T18:33:25.792003",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18123267253753868",
+      "published_at": "2026-12-04T18:34:09.409663"
     }
   ]
 }
