@@ -99,19 +99,35 @@
       "recent_likes": 9,
       "recent_comments": 3,
       "top_niche": "gta_gaming"
+    },
+    {
+      "timestamp": "2026-12-04T22:39:57.681760",
+      "username": "desi.pulse09",
+      "followers_count": 1,
+      "daily_delta": 0,
+      "media_count": 6,
+      "recent_likes": 9,
+      "recent_comments": 4,
+      "top_niche": "gta_gaming"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-04T21:07:53.978142",
+    "timestamp": "2026-12-04T22:39:57.681760",
     "username": "desi.pulse09",
     "followers_count": 1,
     "daily_delta": 0,
-    "media_count": 5,
+    "media_count": 6,
     "recent_likes": 9,
-    "recent_comments": 3,
+    "recent_comments": 4,
     "top_niche": "gta_gaming"
   },
   "recent_posts": [
+    {
+      "id": "17923852785466993",
+      "permalink": "https://www.instagram.com/reel/Dgioooyo_Z-/",
+      "likes": 0,
+      "comments": 1
+    },
     {
       "id": "18139208866662188",
       "permalink": "https://www.instagram.com/reel/DgiZBz-BNiE/",
@@ -133,12 +149,6 @@
     {
       "id": "17892459174478741",
       "permalink": "https://www.instagram.com/reel/DgfsejePrCC/",
-      "likes": 2,
-      "comments": 0
-    },
-    {
-      "id": "18120245510038517",
-      "permalink": "https://www.instagram.com/reel/Dgfq8NgOKur/",
       "likes": 2,
       "comments": 0
     }
