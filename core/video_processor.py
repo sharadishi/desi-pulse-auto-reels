@@ -154,7 +154,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         if self.layout == "transformative_reel" or transformative:
             tempo_prefix = "setpts=PTS/1.04," if transformative else ""
-            color_filter = ",eq=contrast=1.06:saturation=1.12:brightness=0.01" if transformative else ""
+            color_filter = ",eq=contrast=1.08:saturation=1.15:brightness=0.01,unsharp=5:5:0.7:5:5:0.0" if transformative else ""
             filter_complex = (
                 f"[0:v]{tempo_prefix}fps=30,split=2[vbg][vfg];"
                 "[vbg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,setsar=1[bg];"

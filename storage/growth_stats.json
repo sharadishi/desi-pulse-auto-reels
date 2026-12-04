@@ -79,19 +79,35 @@
       "recent_likes": 5,
       "recent_comments": 1,
       "top_niche": "gta_gaming"
+    },
+    {
+      "timestamp": "2026-12-05T00:21:01.379562",
+      "username": "desi.pulse09",
+      "followers_count": 1,
+      "daily_delta": 0,
+      "media_count": 4,
+      "recent_likes": 6,
+      "recent_comments": 2,
+      "top_niche": "gta_gaming"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-04T18:32:47.472059",
+    "timestamp": "2026-12-05T00:21:01.379562",
     "username": "desi.pulse09",
     "followers_count": 1,
     "daily_delta": 0,
-    "media_count": 3,
-    "recent_likes": 5,
-    "recent_comments": 1,
+    "media_count": 4,
+    "recent_likes": 6,
+    "recent_comments": 2,
     "top_niche": "gta_gaming"
   },
   "recent_posts": [
+    {
+      "id": "18123267253753868",
+      "permalink": "https://www.instagram.com/reel/DgiW43HIy4C/",
+      "likes": 1,
+      "comments": 1
+    },
     {
       "id": "18183675436445515",
       "permalink": "https://www.instagram.com/reel/DgiUrNZBRIh/",

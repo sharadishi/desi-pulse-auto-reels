@@ -39,8 +39,9 @@ class ViralTrendDetector:
             "https://www.youtube.com/results?search_query=GTA+6+police+chase+stunt&sp=EgIYAQ%253D%253D"
         ],
         "livestream_gaming": [
-            "https://www.youtube.com/results?search_query=GTA+live+stream+funny+clip+India&sp=EgIYAQ%253D%253D",
-            "https://www.youtube.com/results?search_query=gaming+live+stream+reaction+clutch+clip&sp=EgIYAQ%253D%253D"
+            "https://www.youtube.com/results?search_query=indian+gaming+live+stream+funny+moments+shorts&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=gta+rp+india+live+stream+funny+clip&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=live+stream+gaming+rage+clutch+clip&sp=EgIYAQ%253D%253D"
         ],
         "hindi_comedy": [
             "https://www.youtube.com/results?search_query=hindi+comedy+funny&sp=EgIwAQ%253D%253D",
@@ -220,8 +221,15 @@ class ViralTrendDetector:
             "--merge-output-format", "mp4",
             "-o", output_path,
         ]
-        if duration_seconds and duration_seconds > 65 and "dailymotion.com" not in url:
-            cmd.extend(["--download-sections", "*00:00:12-00:00:52"])
+        if duration_seconds and duration_seconds > 45 and "dailymotion.com" not in url:
+            if duration_seconds > 120:
+                start_sec = int(duration_seconds * 0.35)
+            else:
+                start_sec = 18
+            end_sec = start_sec + 26
+            s_fmt = f"{start_sec // 3600:02d}:{(start_sec % 3600) // 60:02d}:{start_sec % 60:02d}"
+            e_fmt = f"{end_sec // 3600:02d}:{(end_sec % 3600) // 60:02d}:{end_sec % 60:02d}"
+            cmd.extend(["--download-sections", f"*{s_fmt}-{e_fmt}"])
         if shutil.which("node"):
             cmd.extend(["--js-runtimes", "node"])
         cookies_path = os.getenv("YOUTUBE_COOKIES_FILE") or os.path.join("storage", "youtube_cookies.txt")
