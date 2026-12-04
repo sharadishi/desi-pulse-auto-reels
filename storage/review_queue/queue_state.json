@@ -195,6 +195,33 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18183675436445515",
       "published_at": "2026-12-04T23:44:44.748614"
+    },
+    {
+      "id": "clip_1796408686_11",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/hindi_comedy_20261204_182445_3.mp4",
+      "metadata": {
+        "hook": "Hasna Mana Hai Wait For End",
+        "caption": "Best Hindi comedy clip \u2014 wait for the end!\nVia @AlphaEntertainment | @desi.pulse09\nComment 'COMEDY' & follow daily!",
+        "caption_length": 115,
+        "hashtags": [
+          "#HindiComedy",
+          "#DesiMemes",
+          "#FunnyReels",
+          "#ComedyIndia",
+          "#ViralReels"
+        ],
+        "full_post": "Best Hindi comedy clip \u2014 wait for the end!\nVia @AlphaEntertainment | @desi.pulse09\nComment 'COMEDY' & follow daily!\n\n#HindiComedy #DesiMemes #FunnyReels #ComedyIndia #ViralReels",
+        "seo_keywords": [
+          "hindi_comedy",
+          "hindi_comedy",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "AlphaEntertainment",
+      "event_type": "hindi_comedy",
+      "created_at": "2026-12-04T18:24:46.729586",
+      "status": "READY_FOR_SCHEDULE"
     }
   ]
 }
