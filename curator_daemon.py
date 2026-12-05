@@ -1,10 +1,11 @@
 """
-curator_daemon.py - Mixed Viral Content Curator, Copyright-Safe Editor & Auto-Publisher
-Daily Rotating Niches:
-  Slot 1 (12:00 PM IST): GTA 6 Gameplay & Viral Moments (gta_gaming)
-  Slot 2 (03:00 PM IST): Psychology & Viral Facts/News (psychology_facts)
-  Slot 3 (06:00 PM IST): No-Copyright Hindi Comedy (hindi_comedy)
-  Slot 4 (09:00 PM IST): Live Stream Gaming Highlights (livestream_gaming)
+curator_daemon.py - 100% Copyright-Safe & Monetization-First Reels + Image Curator
+Daily Rotating Slots (Zero TV-Show Claims, High Retention & Branding):
+  Slot 1 (10:00 AM IST): Original AI Business & Income Guide (ai_business_guide) + Wisdom Image
+  Slot 2 (01:00 PM IST): GTA 6 Gameplay & Viral Stunts (gta_gaming)
+  Slot 3 (04:00 PM IST): Original AI 3D Cartoon Story (ai_cartoon_story)
+  Slot 4 (07:00 PM IST): Creative Commons Psychology & Mind Facts (psychology_facts)
+  Slot 5 (09:30 PM IST): YouTube Live Stream Gaming / Winning Niche Boost (livestream_gaming)
 """
 
 import os
@@ -25,14 +26,14 @@ from core.publisher import ReelsPublisher
 from core.viral_trend_detector import ViralTrendDetector
 from core.growth_engine import GrowthEngine
 from core.image_post_generator import MeaningfulImagePostGenerator, LIFE_WISDOM_LIBRARY
+from core.story_reel_studio import StoryReelStudio
 
 DAILY_SLOTS = [
-    {"slot_id": 1, "time": "10:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
-    {"slot_id": 2, "time": "13:00", "niche": "latest_hindi_news", "title": "Latest Hindi Breaking News"},
-    {"slot_id": 3, "time": "16:00", "niche": "psychology_facts", "title": "Psychology & Facts News"},
-    {"slot_id": 4, "time": "18:00", "niche": "tmkoc_comedy", "title": "TMKOC Comedy Clip"},
-    {"slot_id": 5, "time": "20:00", "niche": "hindi_comedy", "title": "Hindi Comedy Viral Clip"},
-    {"slot_id": 6, "time": "22:00", "niche": "livestream_gaming", "title": "Live Stream Gaming Clip"}
+    {"slot_id": 1, "time": "10:00", "niche": "ai_business_guide", "title": "Original AI Business & Income Guide"},
+    {"slot_id": 2, "time": "13:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
+    {"slot_id": 3, "time": "16:00", "niche": "ai_cartoon_story", "title": "Original AI Cartoon Moral Story"},
+    {"slot_id": 4, "time": "19:00", "niche": "psychology_facts", "title": "Psychology & Viral Facts"},
+    {"slot_id": 5, "time": "21:30", "niche": "livestream_gaming", "title": "Live Stream Gaming Clip"}
 ]
 
 def _infer_seo_key(niche: str, title: str) -> str:
@@ -115,7 +116,7 @@ def generate_daily_reels(
         chosen_slot = dict(DAILY_SLOTS[next_slot_idx])
         # Data-driven growth boost: on Slot 4 (prime time 9 PM), double-down on top performing niche if engagement data exists
         if (
-            chosen_slot["slot_id"] == 6
+            chosen_slot["slot_id"] == 5
             and g_stats.get("success")
             and (g_stats.get("recent_likes", 0) + g_stats.get("recent_comments", 0)) > 0
             and g_stats.get("top_niche")
@@ -131,6 +132,55 @@ def generate_daily_reels(
     for slot in slots_to_run:
         niche = slot["niche"]
         print(f"\n[Slot {slot['slot_id']} - {slot['time']} IST] Niche: '{slot['title']}' ({niche})")
+
+        # 100% Original Monetization-Safe AI Story & Business Guide Reels
+        if niche in ("ai_business_guide", "ai_cartoon_story"):
+            topic = "business_guide" if niche == "ai_business_guide" else "cartoon_story"
+            studio = StoryReelStudio(config, brand_handle=channel_handle)
+            if download_real:
+                sr_res = studio.build_story_reel(topic=topic, use_ai_visuals=True)
+                out_mp4 = sr_res["mp4_path"]
+                seo_meta = sr_res["metadata"]
+                rendered = sr_res["success"]
+                title = sr_res["script"]["title"]
+            else:
+                sc = studio.pick_script(topic)
+                title = sc["title"]
+                out_mp4 = os.path.abspath(os.path.join(clips_dir, f"{niche}_dry.mp4"))
+                seo_meta = {
+                    "hook": sc["hook"],
+                    "caption": f"{sc['caption_q']}\nFollow @{channel_handle} for daily stories!\nComment 'GUIDE' for more!",
+                    "caption_length": 95,
+                    "hashtags": sc["tags"][:5],
+                    "full_post": f"{sc['caption_q']}\nFollow @{channel_handle}!\n\n{' '.join(sc['tags'][:5])}"
+                }
+                rendered = False
+
+            item = publisher.enqueue_clip(out_mp4, seo_meta, channel_handle, niche)
+            pub_result = None
+            if publish_now and rendered:
+                print(f"  -> Publishing 100% original {niche} Reel live to @{channel_handle}...")
+                pub_result = publisher.publish_reel(item["id"])
+                print(f"  -> Publish result: {pub_result}")
+                if pub_result.get("success") and pub_result.get("media_id"):
+                    first_cm = growth.post_brand_cta_comment(pub_result["media_id"], niche)
+                    print(f"  -> Brand CTA first comment: {first_cm.get('success')}")
+
+            staged_reels.append({
+                "slot": slot["time"],
+                "niche": niche,
+                "title": title,
+                "creator": channel_handle,
+                "hook": seo_meta["hook"],
+                "caption": seo_meta["caption"],
+                "tags": " ".join(seo_meta["hashtags"]),
+                "clip_id": item["id"],
+                "rendered_mp4": out_mp4 if rendered else None,
+                "status": item["status"],
+                "publish_result": pub_result
+            })
+            continue
+
         trending_clips = ViralTrendDetector.scan_trending_by_niche(niche=niche, exclude_ids=used_ids)
         if not trending_clips:
             trending_clips = ViralTrendDetector.scan_trending_by_niche(niche=niche)
@@ -336,8 +386,8 @@ if __name__ == "__main__":
     parser.add_argument("--no-download", action="store_true", help="Skip downloading real videos (dry staging)")
     parser.add_argument("--publish", action="store_true", help="Immediately publish rendered clips/images to Instagram")
     parser.add_argument("--post-image", action="store_true", help="Generate and publish a meaningful life-wisdom Image post")
-    parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-6)")
-    parser.add_argument("--niche", default=None, choices=["gta_gaming", "latest_hindi_news", "psychology_facts", "tmkoc_comedy", "hindi_comedy", "livestream_gaming"], help="Run a specific niche")
+    parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-5)")
+    parser.add_argument("--niche", default=None, choices=["ai_business_guide", "gta_gaming", "ai_cartoon_story", "psychology_facts", "livestream_gaming", "hindi_comedy", "tmkoc_comedy", "latest_hindi_news"], help="Run a specific niche")
     args = parser.parse_args()
 
     if args.post_image:
@@ -347,6 +397,6 @@ if __name__ == "__main__":
             channel_handle=args.handle,
             download_real=not args.no_download,
             publish_now=args.publish,
-            max_clips=max(1, min(6, args.count)),
+            max_clips=max(1, min(5, args.count)),
             forced_niche=args.niche
         )

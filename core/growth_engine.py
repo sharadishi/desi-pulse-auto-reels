@@ -108,25 +108,23 @@ class GrowthEngine:
 
     @staticmethod
     def _detect_top_niche(posts: List[Dict[str, Any]]) -> str:
+        # Only track copyright-safe niches for automatic prime-time boosting
         scores = {
+            "ai_business_guide": 0,
             "gta_gaming": 0,
-            "latest_hindi_news": 0,
+            "ai_cartoon_story": 0,
             "psychology_facts": 0,
-            "tmkoc_comedy": 0,
-            "hindi_comedy": 0,
             "livestream_gaming": 0
         }
         for p in posts:
             cap = (p.get("caption") or "").lower()
             eng = 1 + p.get("like_count", 0) + (p.get("comments_count", 0) * 3)
-            if "#psychologyfacts" in cap or "psychology" in cap:
+            if "#businessguide" in cap or "#startupindia" in cap or "#sideincome" in cap or "#personalbranding" in cap:
+                scores["ai_business_guide"] += eng
+            elif "#animationstory" in cap or "#animatedstory" in cap:
+                scores["ai_cartoon_story"] += eng
+            elif "#psychologyfacts" in cap or "psychology" in cap:
                 scores["psychology_facts"] += eng
-            elif "#tmkoc" in cap or "jethalal" in cap:
-                scores["tmkoc_comedy"] += eng
-            elif "#hindinews" in cap or "breaking news" in cap:
-                scores["latest_hindi_news"] += eng
-            elif "#hindicomedy" in cap or "comedy" in cap:
-                scores["hindi_comedy"] += eng
             elif "#livestreamclips" in cap or "live stream" in cap:
                 scores["livestream_gaming"] += eng
             elif "#gta6" in cap:
@@ -196,12 +194,12 @@ class GrowthEngine:
             return {"success": False, "error": "Missing token or media_id"}
 
         cta_map = {
+            "ai_business_guide": "Comment 'GUIDE' & follow @desi.pulse09 for daily business & income ideas!",
+            "ai_cartoon_story": "Save this story & follow @desi.pulse09 for daily moral animations!",
             "gta_gaming": "Comment 'GTA6' for the full map & follow @desi.pulse09 for daily GTA 6 clips!",
             "livestream_gaming": "Rate this clutch 1-10! Follow @desi.pulse09 & comment 'LIVE' for more!",
             "hindi_comedy": "Kis scene pe sabse zyada hasi aayi? Follow @desi.pulse09 for daily comedy!",
-            "psychology_facts": "Comment 'FACTS' to get our free Psychology Guide in DM + follow @desi.pulse09!",
-            "latest_hindi_news": "Is news par aapki kya rai hai? Follow @desi.pulse09 & comment 'NEWS'!",
-            "tmkoc_comedy": "Jethalal ka best dialogue kaunsa tha? Follow @desi.pulse09 & comment 'TMKOC'!"
+            "psychology_facts": "Comment 'FACTS' to get our free Psychology Guide in DM + follow @desi.pulse09!"
         }
         message = cta_map.get(niche, "Follow @desi.pulse09 for daily viral reels! What did you think?")
         try:

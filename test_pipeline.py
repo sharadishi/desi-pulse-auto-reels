@@ -165,13 +165,13 @@ class TestGTA6Pipeline(unittest.TestCase):
                 self.assertIn("@desi.pulse09", pkg["caption"])
 
     def test_growth_engine_top_niche_detection(self):
-        """Test organic engagement niche scoring."""
+        """Test organic engagement niche scoring across copyright-safe niches."""
         from core.growth_engine import GrowthEngine
         posts = [
             {"caption": "Fun clip #GTA6", "like_count": 5, "comments_count": 1},
-            {"caption": "Mind blowing #PsychologyFacts", "like_count": 50, "comments_count": 10},
+            {"caption": "Build assets #BusinessGuide #DesiPulse09", "like_count": 50, "comments_count": 10},
         ]
-        self.assertEqual(GrowthEngine._detect_top_niche(posts), "psychology_facts")
+        self.assertEqual(GrowthEngine._detect_top_niche(posts), "ai_business_guide")
 
     def test_meaningful_image_post_generator(self):
         """Test 1080x1350 meaningful wisdom JPEG rendering and caption building."""
@@ -189,8 +189,10 @@ class TestGTA6Pipeline(unittest.TestCase):
             os.remove(out_img)
 
     def test_story_reel_studio_prompt_pack(self):
-        """Test StoryReelStudio prompt generation for DeepSeek, Weavy AI, and Speechma."""
-        from core.story_reel_studio import StoryReelStudio
+        """Test StoryReelStudio script library & prompt generation."""
+        from core.story_reel_studio import StoryReelStudio, STORY_SCRIPTS
+        self.assertGreaterEqual(len(STORY_SCRIPTS["cartoon_story"]), 4)
+        self.assertGreaterEqual(len(STORY_SCRIPTS["business_guide"]), 4)
         studio = StoryReelStudio(self.config, brand_handle="desi.pulse09")
         script = studio.pick_script("business_guide")
         pack_path = studio.export_prompt_pack(script, "business_guide")

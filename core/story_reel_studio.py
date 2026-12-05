@@ -75,6 +75,60 @@ STORY_SCRIPTS: Dict[str, List[Dict[str, Any]]] = {
                     "headline": "SHARPEN YOUR SKILL"
                 }
             ]
+        },
+        {
+            "id": "cs_03",
+            "title": "The Elephant & Tiny Rope",
+            "hook": "One Fake Belief Stops Your Success",
+            "caption_q": "Kaunsi ek purani soch aapko aage badhne se rok rahi hai?",
+            "tags": ["#AnimationStory", "#MindsetShift", "#SuccessHindi", "#SelfGrowth", "#DesiPulse09"],
+            "scenes": [
+                {
+                    "text": "Ek vishal haathi sirf ek patli rassi se bandha tha. Woh chahe toh 1 second mein rassi tod sakta tha, par usne koshish bhi nahi ki.",
+                    "subtitle": "Vishal haathi patli rassi kyun nahi todta?",
+                    "weavy_prompt": "3D Pixar animation style, gentle giant baby elephant tied with a thin rope next to a small wooden stake, warm cinematic sunset light, 9:16 vertical",
+                    "headline": "THE INVISIBLE LIMIT"
+                },
+                {
+                    "text": "Jab woh chhota tha, tab yeh rassi usse majboot thi. Bade hone par bhi uske dimag ne maan liya ki yeh kabhi nahi tootegi.",
+                    "subtitle": "Bachpan ki haar dimag mein baith gayi thi",
+                    "weavy_prompt": "3D animated storytelling scene, glowing golden silhouette of a strong grown elephant breaking glowing chains of light, dramatic rim lighting, 9:16 vertical",
+                    "headline": "MINDSET TRAP"
+                },
+                {
+                    "text": "Aapki purani failures aaj ki limit nahi hain. Ek baar aur poori taqat se try karo, rassi zaroor tootegi!",
+                    "subtitle": "Purani haar bhool kar aaj phir try karo!",
+                    "weavy_prompt": "3D Pixar style inspiring scene, elephant running freely across a glowing emerald valley under bright sunrise, vibrant colors, 9:16 vertical",
+                    "headline": "BREAK THE LIMIT"
+                }
+            ]
+        },
+        {
+            "id": "cs_04",
+            "title": "Coffee Bean vs Egg vs Carrot",
+            "hook": "How Pressure Reveals Who You Are",
+            "caption_q": "Mushkil waqt mein aap kya bante ho — Carrot, Egg ya Coffee?",
+            "tags": ["#LifeLesson", "#AnimatedStory", "#MentalStrength", "#MindsetMatters", "#DesiPulse09"],
+            "scenes": [
+                {
+                    "text": "Ek chef ne ubalte paani mein gajar, anda aur coffee beans daale. Teeno par same mushkil aur garmi aayi.",
+                    "subtitle": "Ubalte paani mein gajar, anda aur coffee daali",
+                    "weavy_prompt": "3D Pixar style cozy animated kitchen, cheerful chef dropping glowing carrot, egg, and coffee beans into steaming copper pots, warm lighting, 9:16 vertical",
+                    "headline": "SAME PRESSURE"
+                },
+                {
+                    "text": "Gajar naram pad gayi, anda andar se sakht ho gaya, par coffee ne poore paani ka rang aur swad hi badal diya.",
+                    "subtitle": "Coffee ne ubalte paani ko hi badal diya!",
+                    "weavy_prompt": "3D stylized macro animation, rich golden aromatic coffee swirling magically inside glowing glass cup with emerald steam trails, 9:16 vertical",
+                    "headline": "CHANGE THE SITUATION"
+                },
+                {
+                    "text": "Jab life mein pressure aaye, toh tooto mat — coffee bano aur apne aas-paas ka mahaul badal do. Follow karo daily stories ke liye!",
+                    "subtitle": "Mushkil haalat ko apni taqat banao!",
+                    "weavy_prompt": "3D animated glowing cup of coffee on modern desk with neon green sunrise light through window, inspiring aesthetic, 9:16 vertical",
+                    "headline": "BE THE COFFEE BEAN"
+                }
+            ]
         }
     ],
     "business_guide": [
@@ -129,6 +183,60 @@ STORY_SCRIPTS: Dict[str, List[Dict[str, Any]]] = {
                     "subtitle": "Organic Reels = Free marketing machine!",
                     "weavy_prompt": "3D glowing smartphone magnet pulling organic followers and revenue icons with emerald neon light trails, sleek dark background, 9:16 vertical",
                     "headline": "BUILD ORGANIC TRAFFIC"
+                }
+            ]
+        },
+        {
+            "id": "bg_03",
+            "title": "3 High-Income AI Skills For 2026",
+            "hook": "3 Free Skills Paying Monthly Income",
+            "caption_q": "Comment 'GUIDE' agar aapko in 3 skills ka free roadmap chahiye!",
+            "tags": ["#SideIncome", "#AISkills", "#MakeMoneyOnlineIndia", "#BusinessIdeas", "#DesiPulse09"],
+            "scenes": [
+                {
+                    "text": "2026 mein sirf degree kaafi nahi hai. Yeh 3 AI skills ghar baithe aapko side income aur freelancing clients dila sakti hain.",
+                    "subtitle": "Yeh 3 AI skills ghar baithe clients dilati hain",
+                    "weavy_prompt": "Sleek 3D isometric dark workspace, glowing neon green laptop displaying 3 floating holographic skill badges, futuristic clean lighting, 9:16 vertical",
+                    "headline": "3 HIGH-DEMAND SKILLS"
+                },
+                {
+                    "text": "Number 1: Faceless Reels Automation. Number 2: Instagram ManyChat DM Funnel setup. Number 3: AI Product Ad Graphics.",
+                    "subtitle": "Reels Automation, ManyChat Setup & AI Ads",
+                    "weavy_prompt": "3D minimalist studio animation, smartphone screen showing automated viral reels workflow and rising green analytics graph, dark obsidian theme, 9:16 vertical",
+                    "headline": "LEARN & OFFER SERVICE"
+                },
+                {
+                    "text": "Har local coach, gym aur store ko aaj yeh chahiye. Ek skill seekho aur mahine ke 20000 se zyada kamao!",
+                    "subtitle": "Ek skill master karo aur monthly income shuru karo!",
+                    "weavy_prompt": "3D stylized glowing emerald upward arrow rising from laptop with rupee coin symbols, clean dark modern background, 9:16 vertical",
+                    "headline": "START EARNING NOW"
+                }
+            ]
+        },
+        {
+            "id": "bg_04",
+            "title": "Personal Brand Equals Lifetime Income",
+            "hook": "Why One Page Pays Forever",
+            "caption_q": "Aap apna Instagram brand kis topic par banana chahte ho?",
+            "tags": ["#PersonalBranding", "#CreatorEconomy", "#InstagramGrowth", "#DigitalIncome", "#DesiPulse09"],
+            "scenes": [
+                {
+                    "text": "Ek job chhut sakti hai, ek client ja sakta hai — par aapka apna Instagram personal brand aapko zindagi bhar income deta hai.",
+                    "subtitle": "Job nahi, apna personal brand asset banao",
+                    "weavy_prompt": "3D futuristic dark glass studio, glowing neon green creator emblem radiating digital light network across city skyline, 9:16 vertical",
+                    "headline": "BUILD YOUR ASSET"
+                },
+                {
+                    "text": "Jab aapke paas 10000 loyal followers hote hain, toh aap affiliate links, digital guides aur brand promos se roz kama sakte ho.",
+                    "subtitle": "Affiliate, Digital Guides & Brand Sponsorships",
+                    "weavy_prompt": "3D sleek dark UI dashboard with 3 glowing green income streams: affiliate, digital products, and brand deals, cinematic lighting, 9:16 vertical",
+                    "headline": "3 INCOME STREAMS"
+                },
+                {
+                    "text": "Roz ek value post daalo, apna niche clear rakho aur patience ke saath 90 din tik jao. Follow @desi.pulse09!",
+                    "subtitle": "90 din consistency = Lifetime digital brand!",
+                    "weavy_prompt": "3D animated glowing emerald calendar ticking 90 days into a bright neon trophy on dark desk, sharp minimalist style, 9:16 vertical",
+                    "headline": "THE 90-DAY RULE"
                 }
             ]
         }

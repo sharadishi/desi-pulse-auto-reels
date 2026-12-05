@@ -44,11 +44,10 @@ publishing:
   - '18:00'
   - '21:00'
   content_mix:
+  - ai_business_guide
   - gta_gaming
-  - latest_hindi_news
+  - ai_cartoon_story
   - psychology_facts
-  - tmkoc_comedy
-  - hindi_comedy
   - livestream_gaming
   instagram_api:
     access_token: ''

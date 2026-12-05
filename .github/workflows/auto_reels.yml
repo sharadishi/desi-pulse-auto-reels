@@ -79,7 +79,7 @@ jobs:
         run: |
           git config user.name "AutoReels Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -f storage/used_video_ids.json storage/slot_state.json storage/growth_stats.json storage/replied_comments.json storage/review_queue/queue_state.json storage/used_quote_ids.json || true
+          git add -f storage/used_video_ids.json storage/slot_state.json storage/growth_stats.json storage/replied_comments.json storage/review_queue/queue_state.json storage/used_quote_ids.json storage/used_story_ids.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update reels rotation & growth stats [skip ci]"
             git pull --rebase origin main || true
