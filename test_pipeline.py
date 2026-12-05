@@ -12,7 +12,7 @@ from core.publisher import ReelsPublisher
 from core.seo_optimizer import InstagramSEOEngine
 
 class TestGTA6Pipeline(unittest.TestCase):
-
+  
     def setUp(self):
         with open("config.yaml", "r", encoding="utf-8") as f:
             self.config = yaml.safe_load(f)
@@ -167,6 +167,21 @@ class TestGTA6Pipeline(unittest.TestCase):
             {"caption": "Mind blowing #PsychologyFacts", "like_count": 50, "comments_count": 10},
         ]
         self.assertEqual(GrowthEngine._detect_top_niche(posts), "psychology_facts")
+
+    def test_meaningful_image_post_generator(self):
+        """Test 1080x1350 meaningful wisdom JPEG rendering and caption building."""
+        from PIL import Image
+        from core.image_post_generator import MeaningfulImagePostGenerator, LIFE_WISDOM_LIBRARY
+        gen = MeaningfulImagePostGenerator(brand_handle="desi.pulse09")
+        out_img = "storage/posts/test_wisdom_card.jpg"
+        gen.render_post_image(LIFE_WISDOM_LIBRARY[0], out_img, theme_idx=0)
+        self.assertTrue(os.path.exists(out_img))
+        with Image.open(out_img) as im:
+            self.assertEqual(im.size, (1080, 1350))
+        cap = gen.build_caption(LIFE_WISDOM_LIBRARY[0])
+        self.assertIn("@desi.pulse09", cap)
+        if os.path.exists(out_img):
+            os.remove(out_img)
 
 if __name__ == "__main__":
     unittest.main()

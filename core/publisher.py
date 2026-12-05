@@ -244,3 +244,55 @@ class ReelsPublisher:
             return {"success": True, "mode": "live", "media_id": p_data.get("id"), "creation_id": creation_id}
         except Exception as e:
             return {"success": False, "error": str(e)}
+
+    def publish_image_post(self, public_image_url: str, caption: str) -> Dict[str, Any]:
+        """
+        Publishes a single JPEG/PNG Image post to Instagram Feed via Meta Graph API.
+        Requires a public HTTPS image_url fetchable by Meta servers.
+        """
+        if not self.access_token or not self.account_id or not public_image_url:
+            return {"success": False, "error": "Missing access_token, account_id, or public_image_url"}
+
+        try:
+            container_url = f"https://graph.facebook.com/v19.0/{self.account_id}/media"
+            c_res = requests.post(
+                container_url,
+                data={
+                    "image_url": public_image_url,
+                    "caption": caption,
+                    "access_token": self.access_token
+                },
+                timeout=30
+            ).json()
+
+            creation_id = c_data_id = c_res.get("id")
+            if not creation_id:
+                return {"success": False, "error": f"Image container failed: {c_res}"}
+
+            # Brief poll for image container readiness
+            status_code = "FINISHED"
+            for _ in range(10):
+                s_res = requests.get(
+                    f"https://graph.facebook.com/v19.0/{creation_id}",
+                    params={"fields": "status_code", "access_token": self.access_token},
+                    timeout=15
+                ).json()
+                status_code = s_res.get("status_code", "FINISHED")
+                if status_code == "FINISHED":
+                    break
+                if status_code == "ERROR":
+                    return {"success": False, "error": f"Image processing error: {s_res}"}
+                time.sleep(2)
+
+            p_res = requests.post(
+                f"https://graph.facebook.com/v19.0/{self.account_id}/media_publish",
+                data={"creation_id": creation_id, "access_token": self.access_token},
+                timeout=30
+            ).json()
+
+            if "id" not in p_res:
+                return {"success": False, "error": f"Image publish failed: {p_res}"}
+
+            return {"success": True, "mode": "live", "media_id": p_res["id"], "creation_id": creation_id}
+        except Exception as e:
+            return {"success": False, "error": str(e)}

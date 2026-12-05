@@ -24,6 +24,7 @@ from core.video_processor import VideoProcessor
 from core.publisher import ReelsPublisher
 from core.viral_trend_detector import ViralTrendDetector
 from core.growth_engine import GrowthEngine
+from core.image_post_generator import MeaningfulImagePostGenerator, LIFE_WISDOM_LIBRARY
 
 DAILY_SLOTS = [
     {"slot_id": 1, "time": "10:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
@@ -258,19 +259,92 @@ def generate_daily_reels(
         raise RuntimeError("No Reel was published during this --publish run.")
     return staged_reels
 
+
+def publish_meaningful_image_post(
+    channel_handle: str = "desi.pulse09",
+    publish_now: bool = False,
+    repo_raw_base: str = "https://raw.githubusercontent.com/sharadishi/desi-pulse-auto-reels/main"
+):
+    """Generates a unique meaningful life-wisdom 1080x1350 image post and optionally publishes it."""
+    import subprocess
+    import time
+    import requests
+
+    with open("config.yaml", "r", encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+
+    publisher = ReelsPublisher(config)
+    growth = GrowthEngine(config)
+    img_gen = MeaningfulImagePostGenerator(brand_handle=channel_handle)
+
+    wisdom = img_gen.pick_next_wisdom()
+    theme_idx = next((i for i, x in enumerate(LIFE_WISDOM_LIBRARY) if x["id"] == wisdom["id"]), 0)
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    rel_path = f"storage/posts/wisdom_{wisdom['id']}_{stamp}.jpg"
+    abs_path = os.path.abspath(rel_path)
+
+    img_gen.render_post_image(wisdom, abs_path, theme_idx=theme_idx)
+    caption = img_gen.build_caption(wisdom)
+    print(f"\n[Image Post] Generated: {rel_path}")
+    print(f"  * Category: {wisdom['category']} | Headline: {wisdom['headline']}")
+
+    if not publish_now:
+        print("  * Dry run complete (pass --publish to push live to Instagram).")
+        return {"success": True, "mode": "dry_run", "image_path": abs_path, "caption": caption}
+
+    # Push image to public GitHub raw CDN so Meta Graph API can ingest image_url
+    subprocess.run(["git", "add", "-f", rel_path, img_gen.used_file], check=False)
+    subprocess.run(["git", "commit", "-m", f"chore: add wisdom image post {wisdom['id']} [skip ci]"], check=False)
+    subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=False)
+    subprocess.run(["git", "push", "origin", "main"], check=True)
+
+    public_url = f"{repo_raw_base}/{rel_path}"
+    for _ in range(8):
+        try:
+            if requests.head(public_url, timeout=10).status_code == 200:
+                break
+        except Exception:
+            pass
+        time.sleep(2)
+
+    pub_res = publisher.publish_image_post(public_url, caption)
+    print(f"  -> Image Publish result: {pub_res}")
+    if not pub_res.get("success"):
+        raise RuntimeError(f"Image post publish failed: {pub_res}")
+
+    if pub_res.get("media_id"):
+        try:
+            requests.post(
+                f"https://graph.facebook.com/v19.0/{pub_res['media_id']}/comments",
+                data={
+                    "message": f"Save this as a daily reminder & share with someone who needs it! Follow @{channel_handle}",
+                    "access_token": publisher.access_token
+                },
+                timeout=15
+            )
+        except Exception:
+            pass
+    growth.sync_follower_stats()
+    return pub_res
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Mixed Viral & GTA 6 Reels Curator & Publisher")
+    parser = argparse.ArgumentParser(description="Mixed Viral & GTA 6 Reels + Image Post Curator")
     parser.add_argument("--handle", default="desi.pulse09", help="Target Instagram handle")
     parser.add_argument("--no-download", action="store_true", help="Skip downloading real videos (dry staging)")
-    parser.add_argument("--publish", action="store_true", help="Immediately publish rendered clips to Instagram Reels")
+    parser.add_argument("--publish", action="store_true", help="Immediately publish rendered clips/images to Instagram")
+    parser.add_argument("--post-image", action="store_true", help="Generate and publish a meaningful life-wisdom Image post")
     parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-6)")
     parser.add_argument("--niche", default=None, choices=["gta_gaming", "latest_hindi_news", "psychology_facts", "tmkoc_comedy", "hindi_comedy", "livestream_gaming"], help="Run a specific niche")
     args = parser.parse_args()
 
-    generate_daily_reels(
-        channel_handle=args.handle,
-        download_real=not args.no_download,
-        publish_now=args.publish,
-        max_clips=max(1, min(6, args.count)),
-        forced_niche=args.niche
-    )
+    if args.post_image:
+        publish_meaningful_image_post(channel_handle=args.handle, publish_now=args.publish)
+    else:
+        generate_daily_reels(
+            channel_handle=args.handle,
+            download_real=not args.no_download,
+            publish_now=args.publish,
+            max_clips=max(1, min(6, args.count)),
+            forced_niche=args.niche
+        )
