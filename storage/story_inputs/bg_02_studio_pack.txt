@@ -1,0 +1,23 @@
+============================================================
+  AI STORY & BUSINESS STUDIO PACK (3 Rules Before Starting Any Business)
+============================================================
+
+1. DEEPSEEK / CHATGPT FREE RESEARCH PROMPT:
+Research and write a high-retention 30-second Instagram Reel script in natural Hinglish for topic 'business_guide'. Give: (1) 5-word curiosity Hook, (2) 3 short visual scenes with Weavy AI 9:16 animation prompts, and (3) a clean voiceover paragraph under 75 words for Speechma TTS.
+
+2. WEAVY AI (weavy.ai) 9:16 VIDEO SCENE PROMPTS:
+  Scene 1 [STOP BURNING CASH]:
+  3D sleek animated warning graph crashing vs steady ascending neon green growth line in minimalist dark room, cinematic lighting, 9:16 vertical
+
+  Scene 2 [VALIDATE WITH 10 BUYERS]:
+  3D animation of small modern storefront lighting up with glowing green customer avatars walking in, clean dark aesthetic, 9:16 vertical
+
+  Scene 3 [BUILD ORGANIC TRAFFIC]:
+  3D glowing smartphone magnet pulling organic followers and revenue icons with emerald neon light trails, sleek dark background, 9:16 vertical
+
+3. SPEECHMA (speechma.com) FREE VOICEOVER SCRIPT (Copy & Paste):
+  90 percent naye businesses pehle saal mein band ho jaate hain kyunki log bina market test kiye saara paisa laga dete hain. Rule 1: Pehle 10 customers dhundho. Rule 2: Cash flow positive rakho, office ya dikhawe par kharch mat karo. Rule 3: Social media par daily content daalo taaki aapko ads par paisa na jalana pade. Follow karo daily business guides ke liye!
+
+4. AUTO-ASSEMBLY COMMAND (After downloading Weavy clips + Speechma MP3):
+  python cli.py story-reel --topic business_guide --clips clip1.mp4 clip2.mp4 clip3.mp4 --voice speechma.mp3 --publish
+============================================================

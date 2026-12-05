@@ -18,6 +18,7 @@ from core.event_detector import GTA6EventDetector
 from core.video_processor import VideoProcessor
 from core.publisher import ReelsPublisher
 from core.growth_engine import GrowthEngine
+from core.story_reel_studio import StoryReelStudio
 
 def load_config(config_path: str = "config.yaml") -> dict:
     if os.path.exists(config_path):
@@ -64,6 +65,14 @@ def main():
 
     # Command: growth-report
     subparsers.add_parser("growth-report", help="Sync live Instagram follower stats, top niche, and reply to new comments")
+
+    # Command: story-reel
+    sr_parser = subparsers.add_parser("story-reel", help="Generate & publish AI Cartoon Story or Business Guide Reel (Weavy/Speechma or Auto)")
+    sr_parser.add_argument("--topic", default="business_guide", choices=["business_guide", "cartoon_story"], help="Story mode")
+    sr_parser.add_argument("--clips", nargs="*", default=None, help="Optional Weavy AI MP4 clip paths")
+    sr_parser.add_argument("--voice", default=None, help="Optional Speechma MP3 voiceover path")
+    sr_parser.add_argument("--export-prompts", action="store_true", help="Only export DeepSeek/Weavy/Speechma prompt pack")
+    sr_parser.add_argument("--publish", action="store_true", help="Publish finished Reel live to Instagram")
 
     args = parser.parse_args()
     config = load_config()
@@ -188,6 +197,22 @@ def main():
         stats = growth.sync_follower_stats()
         comments = growth.engage_unanswered_comments(max_replies=5)
         print(json.dumps({"growth": stats, "comment_engagement": comments}, indent=2))
+
+    elif args.command == "story-reel":
+        studio = StoryReelStudio(config, brand_handle="desi.pulse09")
+        if args.export_prompts:
+            sc = studio.pick_script(args.topic)
+            pack = studio.export_prompt_pack(sc, args.topic)
+            print(f"[StoryReelStudio] Prompt pack exported to: {pack}")
+        else:
+            res = studio.build_story_reel(topic=args.topic, weavy_clips=args.clips, voice_path=args.voice)
+            print(f"[StoryReelStudio] Rendered MP4: {res['mp4_path']} ({res['duration']}s)")
+            print(f"[StoryReelStudio] Prompts Pack: {res['prompt_pack']}")
+            if args.publish and res["success"]:
+                publisher = ReelsPublisher(config)
+                item = publisher.enqueue_clip(res["mp4_path"], res["metadata"], "desi.pulse09", args.topic)
+                pub_res = publisher.publish_reel(item["id"])
+                print("[StoryReelStudio] Publish Result:", json.dumps(pub_res, indent=2))
 
     else:
         parser.print_help()

@@ -188,5 +188,20 @@ class TestGTA6Pipeline(unittest.TestCase):
         if os.path.exists(out_img):
             os.remove(out_img)
 
+    def test_story_reel_studio_prompt_pack(self):
+        """Test StoryReelStudio prompt generation for DeepSeek, Weavy AI, and Speechma."""
+        from core.story_reel_studio import StoryReelStudio
+        studio = StoryReelStudio(self.config, brand_handle="desi.pulse09")
+        script = studio.pick_script("business_guide")
+        pack_path = studio.export_prompt_pack(script, "business_guide")
+        self.assertTrue(os.path.exists(pack_path))
+        with open(pack_path, "r", encoding="utf-8") as f:
+            txt = f.read()
+        self.assertIn("DEEPSEEK", txt)
+        self.assertIn("WEAVY AI", txt)
+        self.assertIn("SPEECHMA", txt)
+        if os.path.exists(pack_path):
+            os.remove(pack_path)
+
 if __name__ == "__main__":
     unittest.main()

@@ -481,6 +481,58 @@
       "event_type": "tmkoc_comedy",
       "created_at": "2026-12-05T15:29:23.523851",
       "status": "READY_FOR_SCHEDULE"
+    },
+    {
+      "id": "clip_1796465058_21",
+      "clip_path": "C:\\Users\\Sharad\\automation\\storage\\clips\\tmkoc_comedy_20261205_153148_4.mp4",
+      "metadata": {
+        "hook": "Jethalal Comedy Best Scene",
+        "caption": "Jethalal & Gokuldham ki sabse funny clip!\nVia @TaarakMehtaKaOoltahChashmah | @desi.pulse09\nComment 'TMKOC' & follow daily!",
+        "caption_length": 122,
+        "hashtags": [
+          "#TMKOC",
+          "#Jethalal",
+          "#TaarakMehta",
+          "#TMKOCComedy",
+          "#HindiComedy"
+        ],
+        "full_post": "Jethalal & Gokuldham ki sabse funny clip!\nVia @TaarakMehtaKaOoltahChashmah | @desi.pulse09\nComment 'TMKOC' & follow daily!\n\n#TMKOC #Jethalal #TaarakMehta #TMKOCComedy #HindiComedy",
+        "seo_keywords": [
+          "tmkoc_comedy",
+          "tmkoc_comedy",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "TaarakMehtaKaOoltahChashmah",
+      "event_type": "tmkoc_comedy",
+      "created_at": "2026-12-05T15:34:18.639133",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18125601001948750",
+      "published_at": "2026-12-05T15:35:38.214662"
+    },
+    {
+      "id": "clip_1796466452_22",
+      "clip_path": "C:\\Users\\Sharad\\automation\\storage\\clips\\story_business_guide_20261205_155708.mp4",
+      "metadata": {
+        "hook": "Why 90 Percent Startups Fail Early",
+        "caption": "Kya aapne kabhi bina test kiye paise lagaye hain?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!",
+        "caption_length": 133,
+        "hashtags": [
+          "#StartupIndia",
+          "#BusinessTips",
+          "#FinancialFreedom",
+          "#HustleHindi",
+          "#BusinessReels"
+        ],
+        "full_post": "Kya aapne kabhi bina test kiye paise lagaye hain?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!\n\n#StartupIndia #BusinessTips #FinancialFreedom #HustleHindi #BusinessReels"
+      },
+      "streamer_handle": "desi.pulse09",
+      "event_type": "business_guide",
+      "created_at": "2026-12-05T15:57:32.079983",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18135147670702774",
+      "published_at": "2026-12-05T15:58:11.826775"
     }
   ]
 }
