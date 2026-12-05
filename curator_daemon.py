@@ -150,6 +150,7 @@ def generate_daily_reels(
             topic_keyword=niche
         )
 
+        target_dur = 60.0 if niche == "tmkoc_comedy" else 18.0
         rendered = False
         if download_real:
             # Try candidates (YouTube first, then Dailymotion cloud-safe fallback)
@@ -163,7 +164,7 @@ def generate_daily_reels(
                 creator = (trend.get("uploader") or channel_handle).replace(" ", "")
                 virality_score = ViralTrendDetector.score_virality(title, trend.get("views", 0))
 
-                print(f"  * Candidate {cand_idx+1}: \"{title}\" (by @{creator}, src={trend.get('source', 'web')}, dur={trend.get('duration')}s)")
+                print(f"  * Candidate {cand_idx+1}: \"{title}\" (by @{creator}, src={trend.get('source', 'web')}, dur={trend.get('duration')}s, target={int(target_dur)}s)")
                 seo_meta = InstagramSEOEngine.generate_viral_seo_package(
                     event_type=seo_key,
                     streamer_handle=creator,
@@ -174,18 +175,19 @@ def generate_daily_reels(
                     {"word": w, "start": round(2.2 + i * 0.45, 2), "end": round(2.65 + i * 0.45, 2)}
                     for i, w in enumerate(words)
                 ]
-                v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path, clip_duration=18.0)
+                v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path, clip_duration=target_dur)
 
                 raw_mp4 = os.path.abspath(os.path.join(raw_dir, f"raw_{stamp}_{cand_idx}.mp4"))
                 dl_path = ViralTrendDetector.download_trending_clip(
-                    c_url, raw_mp4, v_proc.ffmpeg_bin, duration_seconds=trend.get("duration")
+                    c_url, raw_mp4, v_proc.ffmpeg_bin,
+                    duration_seconds=trend.get("duration"),
+                    clip_target_seconds=target_dur
                 )
                 if dl_path:
-                    # 18-second high-loop duration maximizes completion rate & Explore reach
                     rendered = v_proc.render_clip(
                         input_video=dl_path,
                         start_time=0.0,
-                        duration=18.0,
+                        duration=target_dur,
                         ass_path=ass_path,
                         output_path=out_mp4,
                         transformative=True
@@ -194,13 +196,13 @@ def generate_daily_reels(
                         break
         else:
             virality_score = ViralTrendDetector.score_virality(title, trend.get("views", 0))
-            print(f"  * Selected Clip: \"{title}\" (by @{creator}, dur={trend.get('duration')}s)")
+            print(f"  * Selected Clip: \"{title}\" (by @{creator}, dur={trend.get('duration')}s, target={int(target_dur)}s)")
             words = _ascii_words(title)
             words_data = [
                 {"word": w, "start": round(2.2 + i * 0.45, 2), "end": round(2.65 + i * 0.45, 2)}
                 for i, w in enumerate(words)
             ]
-            v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path)
+            v_proc.generate_ass_subtitles(words_data, seo_meta["hook"], ass_path, clip_duration=target_dur)
 
         if not rendered:
             with open(out_mp4, "w", encoding="utf-8") as f:

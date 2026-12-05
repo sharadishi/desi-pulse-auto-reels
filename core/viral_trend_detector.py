@@ -216,11 +216,12 @@ class ViralTrendDetector:
         url: str,
         output_path: str,
         ffmpeg_bin: str,
-        duration_seconds: Optional[float] = None
+        duration_seconds: Optional[float] = None,
+        clip_target_seconds: float = 18.0
     ) -> Optional[str]:
         """
         Downloads a trending clip locally as MP4 using yt-dlp + bundled FFmpeg.
-        If source duration > 65s, fetches a clean 40s highlight slice to keep processing fast.
+        Slices a highlight window matching clip_target_seconds when source is longer.
         """
         import sys
         import os
@@ -237,12 +238,13 @@ class ViralTrendDetector:
             "--merge-output-format", "mp4",
             "-o", output_path,
         ]
-        if duration_seconds and duration_seconds > 45 and "dailymotion.com" not in url:
+        slice_len = max(26, int(clip_target_seconds) + 8)
+        if duration_seconds and duration_seconds > (slice_len + 15) and "dailymotion.com" not in url:
             if duration_seconds > 120:
-                start_sec = int(duration_seconds * 0.35)
+                start_sec = min(int(duration_seconds * 0.25), max(0, int(duration_seconds) - slice_len))
             else:
-                start_sec = 18
-            end_sec = start_sec + 26
+                start_sec = min(15, max(0, int(duration_seconds) - slice_len))
+            end_sec = start_sec + slice_len
             s_fmt = f"{start_sec // 3600:02d}:{(start_sec % 3600) // 60:02d}:{start_sec % 60:02d}"
             e_fmt = f"{end_sec // 3600:02d}:{(end_sec % 3600) // 60:02d}:{end_sec % 60:02d}"
             cmd.extend(["--download-sections", f"*{s_fmt}-{e_fmt}"])

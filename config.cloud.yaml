@@ -16,7 +16,7 @@ event_detector:
   min_confidence: 0.7
 video_processing:
   min_duration_seconds: 20
-  max_duration_seconds: 55
+  max_duration_seconds: 60
   target_resolution:
   - 1080
   - 1920

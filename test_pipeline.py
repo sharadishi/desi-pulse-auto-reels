@@ -93,6 +93,11 @@ class TestGTA6Pipeline(unittest.TestCase):
         self.assertIn("Watermark", content)
         self.assertIn("FollowCTA", content)
 
+        # Verify 60s duration allowed for TMKOC clips
+        cmd_60 = self.v_proc.build_ffmpeg_command("in.mp4", 0.0, 60.0, out_ass, "out.mp4")
+        t_idx = cmd_60.index("-t")
+        self.assertEqual(cmd_60[t_idx + 1], "60.0")
+
     def test_publisher_review_first_queue(self):
         """Test the 5-clip review-first queue threshold and transition to hands-off posting."""
         test_cfg = dict(self.config)
