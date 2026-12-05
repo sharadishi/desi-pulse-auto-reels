@@ -189,47 +189,57 @@
       "recent_likes": 16,
       "recent_comments": 12,
       "top_niche": "tmkoc_comedy"
+    },
+    {
+      "timestamp": "2026-12-05T16:28:58.142636",
+      "username": "desi.pulse09",
+      "followers_count": 1,
+      "daily_delta": 0,
+      "media_count": 22,
+      "recent_likes": 21,
+      "recent_comments": 13,
+      "top_niche": "psychology_facts"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-05T13:41:03.734267",
+    "timestamp": "2026-12-05T16:28:58.142636",
     "username": "desi.pulse09",
     "followers_count": 1,
     "daily_delta": 0,
-    "media_count": 19,
-    "recent_likes": 16,
-    "recent_comments": 12,
-    "top_niche": "tmkoc_comedy"
+    "media_count": 22,
+    "recent_likes": 21,
+    "recent_comments": 13,
+    "top_niche": "psychology_facts"
   },
   "recent_posts": [
     {
+      "id": "17908156125602375",
+      "permalink": "https://www.instagram.com/reel/Dgkmzqrvb2N/",
+      "likes": 1,
+      "comments": 1
+    },
+    {
       "id": "18350711827282770",
       "permalink": "https://www.instagram.com/p/DgkaMk8DcXc/",
-      "likes": 0,
+      "likes": 1,
       "comments": 1
     },
     {
       "id": "18016177088989309",
       "permalink": "https://www.instagram.com/reel/DgkaHRiBztj/",
-      "likes": 0,
+      "likes": 1,
       "comments": 1
     },
     {
       "id": "18137289226707891",
       "permalink": "https://www.instagram.com/reel/DgkSPr0gXAb/",
-      "likes": 0,
+      "likes": 1,
       "comments": 1
     },
     {
       "id": "18082287899424534",
       "permalink": "https://www.instagram.com/reel/DgkGVBdNhqD/",
       "likes": 0,
-      "comments": 0
-    },
-    {
-      "id": "18131206693993946",
-      "permalink": "https://www.instagram.com/reel/DgkFutSN0zT/",
-      "likes": 1,
       "comments": 0
     }
   ]
