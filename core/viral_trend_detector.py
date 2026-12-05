@@ -50,6 +50,14 @@ class ViralTrendDetector:
         "psychology_facts": [
             "https://www.youtube.com/results?search_query=psychology+facts+hindi&sp=EgIwAQ%253D%253D",
             "https://www.youtube.com/results?search_query=amazing+facts+news+hindi&sp=EgIwAQ%253D%253D"
+        ],
+        "latest_hindi_news": [
+            "https://www.youtube.com/results?search_query=latest+breaking+news+hindi+today+shorts&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=aaj+tak+breaking+news+today+shorts&sp=EgIYAQ%253D%253D"
+        ],
+        "tmkoc_comedy": [
+            "https://www.youtube.com/results?search_query=taarak+mehta+ka+ooltah+chashmah+jethalal+funny+shorts&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=tmkoc+funny+scenes+jethalal+bhide+shorts&sp=EgIYAQ%253D%253D"
         ]
     }
 
@@ -57,7 +65,9 @@ class ViralTrendDetector:
         "gta_gaming": ["GTA+6+gameplay", "GTA+6+police+chase+stunt"],
         "livestream_gaming": ["gaming+funny+moments", "GTA+funny+moments"],
         "hindi_comedy": ["hindi+comedy+funny", "desi+comedy+shorts"],
-        "psychology_facts": ["psychology+facts+hindi", "amazing+facts+hindi"]
+        "psychology_facts": ["psychology+facts+hindi", "amazing+facts+hindi"],
+        "latest_hindi_news": ["hindi+latest+news", "breaking+news+india+hindi"],
+        "tmkoc_comedy": ["taarak+mehta+jethalal+funny", "taarak+mehta+comedy+scene"]
     }
 
     @classmethod
@@ -176,6 +186,12 @@ class ViralTrendDetector:
                 ],
                 "livestream_gaming": [
                     {"title": "Live Stream Clutch Moment Reaction Clip", "views": 410000, "uploader": "LiveGamerIN"}
+                ],
+                "latest_hindi_news": [
+                    {"title": "Breaking Hindi News Update India Today", "views": 480000, "uploader": "HindiNewsPulse"}
+                ],
+                "tmkoc_comedy": [
+                    {"title": "Taarak Mehta Jethalal Funny Scene Clip", "views": 650000, "uploader": "TMKOCClips"}
                 ],
                 "gta_gaming": [
                     {"title": "GTA 6 Florida Man NPC Attacks Police With Gator!", "views": 450000, "uploader": "ViceCityHub"},

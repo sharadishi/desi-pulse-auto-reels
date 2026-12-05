@@ -2,11 +2,12 @@ name: 24x7 Auto Reels Cloud Publisher
 
 on:
   schedule:
-    # IST = UTC + 5:30 -> 12:00 PM, 3:00 PM, 6:00 PM, 9:00 PM IST
-    - cron: '30 6 * * *'
-    - cron: '30 9 * * *'
-    - cron: '30 12 * * *'
-    - cron: '30 15 * * *'
+    # IST = UTC + 5:30 -> 10:00 AM, 1:00 PM, 4:00 PM, 7:00 PM, 9:30 PM IST
+    - cron: '30 4 * * *'
+    - cron: '30 7 * * *'
+    - cron: '30 10 * * *'
+    - cron: '30 13 * * *'
+    - cron: '0 16 * * *'
   workflow_dispatch:
     inputs:
       niche:

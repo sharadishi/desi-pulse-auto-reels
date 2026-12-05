@@ -142,8 +142,15 @@ class TestGTA6Pipeline(unittest.TestCase):
                     bf.write(state_backup)
 
     def test_mixed_niches_seo_package(self):
-        """Test SEO packages for GTA 6, Live Stream Gaming, Hindi Comedy, and Psychology Facts."""
-        for niche in ["gta_gaming", "livestream_gaming", "hindi_comedy", "psychology_facts"]:
+        """Test SEO packages for all 6 mixed niches."""
+        for niche in [
+            "gta_gaming",
+            "latest_hindi_news",
+            "psychology_facts",
+            "tmkoc_comedy",
+            "hindi_comedy",
+            "livestream_gaming"
+        ]:
             with self.subTest(niche=niche):
                 pkg = InstagramSEOEngine.generate_viral_seo_package(niche, "TestCreator")
                 self.assertTrue(len(pkg["hook"]) >= 10)

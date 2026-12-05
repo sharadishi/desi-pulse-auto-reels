@@ -26,10 +26,12 @@ from core.viral_trend_detector import ViralTrendDetector
 from core.growth_engine import GrowthEngine
 
 DAILY_SLOTS = [
-    {"slot_id": 1, "time": "12:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
-    {"slot_id": 2, "time": "15:00", "niche": "psychology_facts", "title": "Psychology & Facts News"},
-    {"slot_id": 3, "time": "18:00", "niche": "hindi_comedy", "title": "Hindi Comedy Viral Clip"},
-    {"slot_id": 4, "time": "21:00", "niche": "livestream_gaming", "title": "Live Stream Gaming Clip"}
+    {"slot_id": 1, "time": "10:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
+    {"slot_id": 2, "time": "13:00", "niche": "latest_hindi_news", "title": "Latest Hindi Breaking News"},
+    {"slot_id": 3, "time": "16:00", "niche": "psychology_facts", "title": "Psychology & Facts News"},
+    {"slot_id": 4, "time": "18:00", "niche": "tmkoc_comedy", "title": "TMKOC Comedy Clip"},
+    {"slot_id": 5, "time": "20:00", "niche": "hindi_comedy", "title": "Hindi Comedy Viral Clip"},
+    {"slot_id": 6, "time": "22:00", "niche": "livestream_gaming", "title": "Live Stream Gaming Clip"}
 ]
 
 def _infer_seo_key(niche: str, title: str) -> str:
@@ -112,7 +114,7 @@ def generate_daily_reels(
         chosen_slot = dict(DAILY_SLOTS[next_slot_idx])
         # Data-driven growth boost: on Slot 4 (prime time 9 PM), double-down on top performing niche if engagement data exists
         if (
-            chosen_slot["slot_id"] == 4
+            chosen_slot["slot_id"] == 6
             and g_stats.get("success")
             and (g_stats.get("recent_likes", 0) + g_stats.get("recent_comments", 0)) > 0
             and g_stats.get("top_niche")
@@ -261,14 +263,14 @@ if __name__ == "__main__":
     parser.add_argument("--handle", default="desi.pulse09", help="Target Instagram handle")
     parser.add_argument("--no-download", action="store_true", help="Skip downloading real videos (dry staging)")
     parser.add_argument("--publish", action="store_true", help="Immediately publish rendered clips to Instagram Reels")
-    parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-4)")
-    parser.add_argument("--niche", default=None, choices=["gta_gaming", "psychology_facts", "hindi_comedy", "livestream_gaming"], help="Run a specific niche")
+    parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-6)")
+    parser.add_argument("--niche", default=None, choices=["gta_gaming", "latest_hindi_news", "psychology_facts", "tmkoc_comedy", "hindi_comedy", "livestream_gaming"], help="Run a specific niche")
     args = parser.parse_args()
 
     generate_daily_reels(
         channel_handle=args.handle,
         download_real=not args.no_download,
         publish_now=args.publish,
-        max_clips=max(1, min(4, args.count)),
+        max_clips=max(1, min(6, args.count)),
         forced_niche=args.niche
     )

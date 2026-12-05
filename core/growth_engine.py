@@ -108,12 +108,23 @@ class GrowthEngine:
 
     @staticmethod
     def _detect_top_niche(posts: List[Dict[str, Any]]) -> str:
-        scores = {"gta_gaming": 0, "psychology_facts": 0, "hindi_comedy": 0, "livestream_gaming": 0}
+        scores = {
+            "gta_gaming": 0,
+            "latest_hindi_news": 0,
+            "psychology_facts": 0,
+            "tmkoc_comedy": 0,
+            "hindi_comedy": 0,
+            "livestream_gaming": 0
+        }
         for p in posts:
             cap = (p.get("caption") or "").lower()
             eng = 1 + p.get("like_count", 0) + (p.get("comments_count", 0) * 3)
             if "#psychologyfacts" in cap or "psychology" in cap:
                 scores["psychology_facts"] += eng
+            elif "#tmkoc" in cap or "jethalal" in cap:
+                scores["tmkoc_comedy"] += eng
+            elif "#hindinews" in cap or "breaking news" in cap:
+                scores["latest_hindi_news"] += eng
             elif "#hindicomedy" in cap or "comedy" in cap:
                 scores["hindi_comedy"] += eng
             elif "#livestreamclips" in cap or "live stream" in cap:
@@ -188,7 +199,9 @@ class GrowthEngine:
             "gta_gaming": "Comment 'GTA6' for the full map & follow @desi.pulse09 for daily GTA 6 clips!",
             "livestream_gaming": "Rate this clutch 1-10! Follow @desi.pulse09 & comment 'LIVE' for more!",
             "hindi_comedy": "Kis scene pe sabse zyada hasi aayi? Follow @desi.pulse09 for daily comedy!",
-            "psychology_facts": "Comment 'FACTS' to get our free Psychology Guide in DM + follow @desi.pulse09!"
+            "psychology_facts": "Comment 'FACTS' to get our free Psychology Guide in DM + follow @desi.pulse09!",
+            "latest_hindi_news": "Is news par aapki kya rai hai? Follow @desi.pulse09 & comment 'NEWS'!",
+            "tmkoc_comedy": "Jethalal ka best dialogue kaunsa tha? Follow @desi.pulse09 & comment 'TMKOC'!"
         }
         message = cta_map.get(niche, "Follow @desi.pulse09 for daily viral reels! What did you think?")
         try:

@@ -27,7 +27,9 @@ class InstagramSEOEngine:
         "gta_gaming": ["#GTA6", "#GTAVI", "#GTA6Clips", "#ViceCity", "#GamingReels"],
         "livestream_gaming": ["#GamingReels", "#LiveStreamClips", "#IndianGaming", "#GTARP", "#ViralGaming"],
         "hindi_comedy": ["#HindiComedy", "#DesiMemes", "#FunnyReels", "#ComedyIndia", "#ViralReels"],
-        "psychology_facts": ["#PsychologyFacts", "#HindiFacts", "#AmazingFacts", "#FactsInHindi", "#DailyFacts"]
+        "psychology_facts": ["#PsychologyFacts", "#HindiFacts", "#AmazingFacts", "#FactsInHindi", "#DailyFacts"],
+        "latest_hindi_news": ["#HindiNews", "#BreakingNews", "#LatestNews", "#IndiaNews", "#DailyNews"],
+        "tmkoc_comedy": ["#TMKOC", "#Jethalal", "#TaarakMehta", "#TMKOCComedy", "#HindiComedy"]
     }
 
     @classmethod
@@ -53,7 +55,9 @@ class InstagramSEOEngine:
             "gta_gaming": "GTA 6 Viral Gameplay Moment",
             "livestream_gaming": "Live Stream Par Ye Kya Ho Gaya",
             "hindi_comedy": "Hasna Mana Hai Wait For End",
-            "psychology_facts": "99% Log Ye Fact Nahi Jaante"
+            "psychology_facts": "99% Log Ye Fact Nahi Jaante",
+            "latest_hindi_news": "Breaking Hindi News Today",
+            "tmkoc_comedy": "Jethalal Comedy Best Scene"
         }
         hook_text = hooks.get(event_type, "Wait For The Ending")
 
@@ -68,7 +72,9 @@ class InstagramSEOEngine:
             "gta_gaming": f"GTA 6 gameplay realism is next level!\nVia @{handle} | @desi.pulse09\nComment 'GTA6' & follow daily!",
             "livestream_gaming": f"Crazy live stream gaming clutch moment!\nVia @{handle} | @desi.pulse09\nComment 'LIVE' & follow for daily clips!",
             "hindi_comedy": f"Best Hindi comedy clip — wait for the end!\nVia @{handle} | @desi.pulse09\nComment 'COMEDY' & follow daily!",
-            "psychology_facts": f"Shocking human psychology fact in Hindi!\nVia @{handle} | @desi.pulse09\nComment 'FACTS' for PDF & follow!"
+            "psychology_facts": f"Shocking human psychology fact in Hindi!\nVia @{handle} | @desi.pulse09\nComment 'FACTS' for PDF & follow!",
+            "latest_hindi_news": f"Aaj ki badi breaking news Hindi mein!\nVia @{handle} | @desi.pulse09\nComment 'NEWS' & follow for daily updates!",
+            "tmkoc_comedy": f"Jethalal & Gokuldham ki sabse funny clip!\nVia @{handle} | @desi.pulse09\nComment 'TMKOC' & follow daily!"
         }
         caption = captions.get(event_type, f"Wait till the end! Viral reel!\nVia @{handle} | @desi.pulse09\nFollow @desi.pulse09 for daily drops!")
         if len(caption) > 195:

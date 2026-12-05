@@ -45,7 +45,9 @@ publishing:
   - '21:00'
   content_mix:
   - gta_gaming
+  - latest_hindi_news
   - psychology_facts
+  - tmkoc_comedy
   - hindi_comedy
   - livestream_gaming
   instagram_api:
