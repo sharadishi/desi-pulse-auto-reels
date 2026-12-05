@@ -69,8 +69,9 @@ def main():
     # Command: story-reel
     sr_parser = subparsers.add_parser("story-reel", help="Generate & publish AI Cartoon Story or Business Guide Reel (Weavy/Speechma or Auto)")
     sr_parser.add_argument("--topic", default="business_guide", choices=["business_guide", "cartoon_story"], help="Story mode")
-    sr_parser.add_argument("--clips", nargs="*", default=None, help="Optional Weavy AI MP4 clip paths")
+    sr_parser.add_argument("--clips", nargs="*", default=None, help="Optional Weavy/Zsky/Pictory/Steve MP4 clip paths")
     sr_parser.add_argument("--voice", default=None, help="Optional Speechma MP3 voiceover path")
+    sr_parser.add_argument("--ai-visuals", action="store_true", help="Auto-generate 100% free 3D Cartoon/Business AI scenes via Pollinations.ai")
     sr_parser.add_argument("--export-prompts", action="store_true", help="Only export DeepSeek/Weavy/Speechma prompt pack")
     sr_parser.add_argument("--publish", action="store_true", help="Publish finished Reel live to Instagram")
 
@@ -205,7 +206,12 @@ def main():
             pack = studio.export_prompt_pack(sc, args.topic)
             print(f"[StoryReelStudio] Prompt pack exported to: {pack}")
         else:
-            res = studio.build_story_reel(topic=args.topic, weavy_clips=args.clips, voice_path=args.voice)
+            res = studio.build_story_reel(
+                topic=args.topic,
+                weavy_clips=args.clips,
+                voice_path=args.voice,
+                use_ai_visuals=args.ai_visuals
+            )
             print(f"[StoryReelStudio] Rendered MP4: {res['mp4_path']} ({res['duration']}s)")
             print(f"[StoryReelStudio] Prompts Pack: {res['prompt_pack']}")
             if args.publish and res["success"]:

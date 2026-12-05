@@ -8,8 +8,11 @@ AI Story & Business Guide Reel Studio:
 
 import os
 import json
+import time
 import textwrap
 import subprocess
+import urllib.parse
+import requests
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 from PIL import Image, ImageDraw, ImageFont
@@ -191,7 +194,11 @@ class StoryReelStudio:
         lines.extend([
             "3. SPEECHMA (speechma.com) FREE VOICEOVER SCRIPT (Copy & Paste):",
             f"  {full_voice}\n",
-            "4. AUTO-ASSEMBLY COMMAND (After downloading Weavy clips + Speechma MP3):",
+            "4. FREE WEB TOOLS COMPATIBLE WITH THIS PIPELINE:",
+            "  - Zsky AI (zsky.ai): Unlimited free 5s AI videos in browser (download clips -> pass via --clips)",
+            "  - Steve AI / Pictory / D-ID: Free trial clips -> pass via --clips",
+            "  - 100% Free Auto Mode (Zero paid tools): python cli.py story-reel --topic " + topic + " --ai-visuals --publish\n",
+            "5. AUTO-ASSEMBLY COMMAND (After downloading clips from Zsky/Steve/Pictory/Weavy + Speechma MP3):",
             f"  python cli.py story-reel --topic {topic} --clips clip1.mp4 clip2.mp4 clip3.mp4 --voice speechma.mp3 --publish",
             "============================================================"
         ])
@@ -246,12 +253,76 @@ class StoryReelStudio:
 
         img.save(out_jpg, format="JPEG", quality=92)
 
+    def _fetch_free_ai_scene_image(
+        self,
+        scene: Dict[str, str],
+        step_num: int,
+        total_steps: int,
+        out_jpg: str,
+        seed: int = 42
+    ) -> bool:
+        """
+        Generates a 100% free AI cartoon/3D scene via Pollinations.ai (respecting 45s free limit)
+        and composites a crisp branded vignette + story headline frame.
+        """
+        prompt = urllib.parse.quote(scene["weavy_prompt"])
+        url = f"https://image.pollinations.ai/prompt/{prompt}?width=768&height=1344&nologo=true&seed={seed}"
+        for attempt in range(2):
+            try:
+                r = requests.get(url, timeout=60)
+                if r.status_code == 200 and "image" in r.headers.get("content-type", "") and len(r.content) > 10000:
+                    tmp_raw = out_jpg.replace(".jpg", "_ai_raw.jpg")
+                    with open(tmp_raw, "wb") as f:
+                        f.write(r.content)
+                    # Composite clean 1080x1920 vertical frame (zoom-crop 1.08x removes corner watermark)
+                    bg = Image.open(tmp_raw).convert("RGB")
+                    bw, bh = bg.size
+                    crop_box = (int(bw * 0.04), int(bh * 0.04), int(bw * 0.96), int(bh * 0.92))
+                    bg = bg.crop(crop_box).resize((1080, 1920), Image.Resampling.LANCZOS)
+
+                    # Apply dark top/bottom gradient scrim for readable captions & branding
+                    overlay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+                    od = ImageDraw.Draw(overlay)
+                    for y in range(0, 480):
+                        alpha = int(200 * (1 - y / 480))
+                        od.line([(0, y), (1080, y)], fill=(6, 13, 10, alpha))
+                    for y in range(1180, 1920):
+                        alpha = int(230 * ((y - 1180) / 740))
+                        od.line([(0, y), (1080, y)], fill=(6, 13, 10, alpha))
+
+                    composed = Image.alpha_composite(bg.convert("RGBA"), overlay).convert("RGB")
+                    draw = ImageDraw.Draw(composed)
+                    try:
+                        f_step = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 32)
+                        f_head = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 58)
+                    except Exception:
+                        try:
+                            f_step = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 32)
+                            f_head = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 58)
+                        except Exception:
+                            f_step = f_head = ImageFont.load_default()
+
+                    draw.text((80, 150), f"SCENE {step_num}/{total_steps}  •  @{self.brand_handle.upper()}", font=f_step, fill=(0, 255, 102))
+                    draw.text((80, 1240), scene["headline"], font=f_head, fill=(0, 255, 102))
+                    composed.save(out_jpg, format="JPEG", quality=92)
+                    if os.path.exists(tmp_raw):
+                        os.remove(tmp_raw)
+                    return True
+                elif r.status_code == 402 and attempt == 0:
+                    print("[StoryReelStudio] Free AI image rate-limit (45s). Waiting 46s for next free AI scene...")
+                    time.sleep(46)
+            except Exception as e:
+                print(f"[StoryReelStudio] AI scene fallback ({e}), using kinetic card.")
+                break
+        return False
+
     def build_story_reel(
         self,
         topic: str = "business_guide",
         weavy_clips: Optional[List[str]] = None,
         voice_path: Optional[str] = None,
-        output_mp4: Optional[str] = None
+        output_mp4: Optional[str] = None,
+        use_ai_visuals: bool = False
     ) -> Dict[str, Any]:
         """Assembles Weavy AI clips (or animated fallback scenes) + Speechma/gTTS voice + captions."""
         script = self.pick_script(topic)
@@ -326,7 +397,11 @@ class StoryReelStudio:
             for idx, sc in enumerate(scenes):
                 sc_img = os.path.abspath(os.path.join(work_dir, f"sc_{stamp}_{idx}.jpg"))
                 sc_mp4 = os.path.abspath(os.path.join(work_dir, f"sc_{stamp}_{idx}.mp4"))
-                self._render_kinetic_scene_image(sc, idx + 1, len(scenes), sc_img)
+                used_ai = False
+                if use_ai_visuals:
+                    used_ai = self._fetch_free_ai_scene_image(sc, idx + 1, len(scenes), sc_img, seed=100 + idx)
+                if not used_ai:
+                    self._render_kinetic_scene_image(sc, idx + 1, len(scenes), sc_img)
                 frames = max(60, int(per_scene * 30))
                 subprocess.run([
                     self.v_proc.ffmpeg_bin, "-y", "-loop", "1", "-i", sc_img,
