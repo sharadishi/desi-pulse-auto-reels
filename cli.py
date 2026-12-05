@@ -71,7 +71,7 @@ def main():
     sr_parser.add_argument("--topic", default="business_guide", choices=["business_guide", "cartoon_story"], help="Story mode")
     sr_parser.add_argument("--clips", nargs="*", default=None, help="Optional Weavy/Zsky/Pictory/Steve MP4 clip paths")
     sr_parser.add_argument("--voice", default=None, help="Optional Speechma MP3 voiceover path")
-    sr_parser.add_argument("--ai-visuals", action="store_true", help="Auto-generate 100% free 3D Cartoon/Business AI scenes via Pollinations.ai")
+    sr_parser.add_argument("--ai-visuals", action="store_true", help="Auto-generate completely free 3D Cartoon/Business AI scenes via Pollinations.ai")
     sr_parser.add_argument("--export-prompts", action="store_true", help="Only export DeepSeek/Weavy/Speechma prompt pack")
     sr_parser.add_argument("--publish", action="store_true", help="Publish finished Reel live to Instagram")
 

@@ -203,5 +203,11 @@ class TestGTA6Pipeline(unittest.TestCase):
         if os.path.exists(pack_path):
             os.remove(pack_path)
 
+    def test_cli_help_parses_cleanly(self):
+        """Ensure cli.py argparse definitions have no invalid format strings."""
+        import subprocess, sys
+        res = subprocess.run([sys.executable, "cli.py", "--help"], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr)
+
 if __name__ == "__main__":
     unittest.main()
