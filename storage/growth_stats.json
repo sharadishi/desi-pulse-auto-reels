@@ -169,48 +169,68 @@
       "recent_likes": 17,
       "recent_comments": 10,
       "top_niche": "gta_gaming"
+    },
+    {
+      "timestamp": "2026-12-05T13:39:37.825834",
+      "username": "desi.pulse09",
+      "followers_count": 1,
+      "daily_delta": 0,
+      "media_count": 17,
+      "recent_likes": 18,
+      "recent_comments": 12,
+      "top_niche": "tmkoc_comedy"
+    },
+    {
+      "timestamp": "2026-12-05T13:41:03.734267",
+      "username": "desi.pulse09",
+      "followers_count": 1,
+      "daily_delta": 0,
+      "media_count": 19,
+      "recent_likes": 16,
+      "recent_comments": 12,
+      "top_niche": "tmkoc_comedy"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-05T15:29:08.292860",
+    "timestamp": "2026-12-05T13:41:03.734267",
     "username": "desi.pulse09",
     "followers_count": 1,
     "daily_delta": 0,
-    "media_count": 12,
-    "recent_likes": 17,
-    "recent_comments": 10,
-    "top_niche": "gta_gaming"
+    "media_count": 19,
+    "recent_likes": 16,
+    "recent_comments": 12,
+    "top_niche": "tmkoc_comedy"
   },
   "recent_posts": [
     {
-      "id": "18129446182677249",
-      "permalink": "https://www.instagram.com/p/Dgj_dgVFIKL/",
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "18233959858325868",
-      "permalink": "https://www.instagram.com/reel/Dgj9rrixOz2/",
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "18002233263101906",
-      "permalink": "https://www.instagram.com/reel/DgjpAbItbeA/",
+      "id": "18350711827282770",
+      "permalink": "https://www.instagram.com/p/DgkaMk8DcXc/",
       "likes": 0,
       "comments": 1
     },
     {
-      "id": "18130833775895093",
-      "permalink": "https://www.instagram.com/reel/DgjSrqcN1so/",
-      "likes": 2,
+      "id": "18016177088989309",
+      "permalink": "https://www.instagram.com/reel/DgkaHRiBztj/",
+      "likes": 0,
       "comments": 1
     },
     {
-      "id": "18612403789071851",
-      "permalink": "https://www.instagram.com/reel/DgjPpyWt3hY/",
-      "likes": 2,
+      "id": "18137289226707891",
+      "permalink": "https://www.instagram.com/reel/DgkSPr0gXAb/",
+      "likes": 0,
       "comments": 1
+    },
+    {
+      "id": "18082287899424534",
+      "permalink": "https://www.instagram.com/reel/DgkGVBdNhqD/",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "18131206693993946",
+      "permalink": "https://www.instagram.com/reel/DgkFutSN0zT/",
+      "likes": 1,
+      "comments": 0
     }
   ]
 }
