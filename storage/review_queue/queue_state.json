@@ -1227,6 +1227,29 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18120138965596282",
       "published_at": "2026-12-11T00:29:29.085037"
+    },
+    {
+      "id": "clip_1796960773_49",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/story_business_guide_20261211_034550.mp4",
+      "metadata": {
+        "hook": "Start Business With Zero Rupees",
+        "caption": "In 3 skills mein se aap kaunsi shuru karna chahoge?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!",
+        "caption_length": 135,
+        "hashtags": [
+          "#BusinessGuide",
+          "#SideIncome",
+          "#OnlineBusinessIndia",
+          "#EntrepreneurMindset",
+          "#DesiPulse09"
+        ],
+        "full_post": "In 3 skills mein se aap kaunsi shuru karna chahoge?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!\n\n#BusinessGuide #SideIncome #OnlineBusinessIndia #EntrepreneurMindset #DesiPulse09"
+      },
+      "streamer_handle": "desi.pulse09",
+      "event_type": "ai_business_guide",
+      "created_at": "2026-12-11T03:46:13.352332",
+      "status": "PUBLISHED",
+      "instagram_media_id": "17933422677180006",
+      "published_at": "2026-12-11T03:46:55.310052"
     }
   ]
 }
