@@ -1279,6 +1279,29 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18134630593889204",
       "published_at": "2026-12-11T06:45:28.481540"
+    },
+    {
+      "id": "clip_1796975460_51",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/story_cartoon_story_20261211_075040.mp4",
+      "metadata": {
+        "hook": "Why Smart People Waste 5 Years",
+        "caption": "Kaunsa pathar aapki life mein sabse pehle aana chahiye?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!",
+        "caption_length": 139,
+        "hashtags": [
+          "#AnimationStory",
+          "#LifeLessons",
+          "#MindsetHindi",
+          "#MotivationalReels",
+          "#DesiPulse09"
+        ],
+        "full_post": "Kaunsa pathar aapki life mein sabse pehle aana chahiye?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!\n\n#AnimationStory #LifeLessons #MindsetHindi #MotivationalReels #DesiPulse09"
+      },
+      "streamer_handle": "desi.pulse09",
+      "event_type": "ai_cartoon_story",
+      "created_at": "2026-12-11T07:51:00.339326",
+      "status": "PUBLISHED",
+      "instagram_media_id": "17972872875206811",
+      "published_at": "2026-12-11T07:51:49.454647"
     }
   ]
 }

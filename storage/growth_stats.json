@@ -509,19 +509,35 @@
       "recent_likes": 16,
       "recent_comments": 15,
       "top_niche": "psychology_facts"
+    },
+    {
+      "timestamp": "2026-12-11T07:50:39.508645",
+      "username": "desi.pulse09",
+      "followers_count": 3,
+      "daily_delta": 0,
+      "media_count": 59,
+      "recent_likes": 16,
+      "recent_comments": 15,
+      "top_niche": "psychology_facts"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-11T06:44:07.354783",
+    "timestamp": "2026-12-11T07:50:39.508645",
     "username": "desi.pulse09",
     "followers_count": 3,
     "daily_delta": 0,
-    "media_count": 58,
+    "media_count": 59,
     "recent_likes": 16,
     "recent_comments": 15,
     "top_niche": "psychology_facts"
   },
   "recent_posts": [
+    {
+      "id": "18134630593889204",
+      "permalink": "https://www.instagram.com/reel/DgzHXt-hdsd/",
+      "likes": 1,
+      "comments": 1
+    },
     {
       "id": "17933422677180006",
       "permalink": "https://www.instagram.com/reel/Dgyy61coNCs/",
@@ -543,12 +559,6 @@
     {
       "id": "18123095828465050",
       "permalink": "https://www.instagram.com/reel/Dgx99XGowkr/",
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "18126752647734394",
-      "permalink": "https://www.instagram.com/reel/DgwSnDdKOl1/",
       "likes": 1,
       "comments": 1
     }
