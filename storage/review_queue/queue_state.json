@@ -1250,6 +1250,35 @@
       "status": "PUBLISHED",
       "instagram_media_id": "17933422677180006",
       "published_at": "2026-12-11T03:46:55.310052"
+    },
+    {
+      "id": "clip_1796971496_50",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/gta_gaming_20261211_064412_2.mp4",
+      "metadata": {
+        "hook": "GTA 6 Vice City 5-Star Cops",
+        "caption": "GTA 6 Vice City police chase is insane!\nVia @jvcom | @desi.pulse09\nComment 'GTA6' for map & follow!",
+        "caption_length": 99,
+        "hashtags": [
+          "#GTA6",
+          "#GTAVI",
+          "#GTA6Gameplay",
+          "#ViceCity",
+          "#GTA6Clips"
+        ],
+        "full_post": "GTA 6 Vice City police chase is insane!\nVia @jvcom | @desi.pulse09\nComment 'GTA6' for map & follow!\n\n#GTA6 #GTAVI #GTA6Gameplay #ViceCity #GTA6Clips",
+        "seo_keywords": [
+          "gta_gaming",
+          "chase",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "jvcom",
+      "event_type": "chase",
+      "created_at": "2026-12-11T06:44:56.236138",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18134630593889204",
+      "published_at": "2026-12-11T06:45:28.481540"
     }
   ]
 }
