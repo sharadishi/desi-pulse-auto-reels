@@ -519,19 +519,57 @@
       "recent_likes": 16,
       "recent_comments": 15,
       "top_niche": "psychology_facts"
+    },
+    {
+      "timestamp": "2026-12-11T21:17:39.986399",
+      "username": "desi.pulse09",
+      "followers_count": 3,
+      "daily_delta": 0,
+      "media_count": 60,
+      "recent_likes": 15,
+      "recent_comments": 15,
+      "top_niche": "psychology_facts"
+    },
+    {
+      "timestamp": "2026-12-11T21:19:13.251247",
+      "username": "desi.pulse09",
+      "followers_count": 3,
+      "daily_delta": 0,
+      "media_count": 62,
+      "recent_likes": 11,
+      "recent_comments": 15,
+      "top_niche": "psychology_facts"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-11T07:50:39.508645",
+    "timestamp": "2026-12-11T21:19:13.251247",
     "username": "desi.pulse09",
     "followers_count": 3,
     "daily_delta": 0,
-    "media_count": 59,
-    "recent_likes": 16,
+    "media_count": 62,
+    "recent_likes": 11,
     "recent_comments": 15,
     "top_niche": "psychology_facts"
   },
   "recent_posts": [
+    {
+      "id": "18580479400073896",
+      "permalink": "https://www.instagram.com/p/Dg0rZqPjAZ7/",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "18000704043046064",
+      "permalink": "https://www.instagram.com/reel/Dg0rUxPhH6n/",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "17972872875206811",
+      "permalink": "https://www.instagram.com/reel/DgzO7f1t2DY/",
+      "likes": 1,
+      "comments": 1
+    },
     {
       "id": "18134630593889204",
       "permalink": "https://www.instagram.com/reel/DgzHXt-hdsd/",
@@ -542,24 +580,6 @@
       "id": "17933422677180006",
       "permalink": "https://www.instagram.com/reel/Dgyy61coNCs/",
       "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "18120138965596282",
-      "permalink": "https://www.instagram.com/reel/DgycUVaCZhP/",
-      "likes": 2,
-      "comments": 1
-    },
-    {
-      "id": "18132391498877250",
-      "permalink": "https://www.instagram.com/p/Dgx-CbfDU4x/",
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "18123095828465050",
-      "permalink": "https://www.instagram.com/reel/Dgx99XGowkr/",
-      "likes": 1,
       "comments": 1
     }
   ]
