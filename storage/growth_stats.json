@@ -539,14 +539,24 @@
       "recent_likes": 11,
       "recent_comments": 15,
       "top_niche": "psychology_facts"
+    },
+    {
+      "timestamp": "2026-12-12T00:41:37.409608",
+      "username": "desi.pulse09",
+      "followers_count": 3,
+      "daily_delta": 0,
+      "media_count": 63,
+      "recent_likes": 11,
+      "recent_comments": 15,
+      "top_niche": "psychology_facts"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-11T21:19:13.251247",
+    "timestamp": "2026-12-12T00:41:37.409608",
     "username": "desi.pulse09",
     "followers_count": 3,
     "daily_delta": 0,
-    "media_count": 62,
+    "media_count": 63,
     "recent_likes": 11,
     "recent_comments": 15,
     "top_niche": "psychology_facts"
