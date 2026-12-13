@@ -155,10 +155,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if self.layout == "transformative_reel" or transformative:
             tempo_prefix = "setpts=PTS/1.04," if transformative else ""
             color_filter = ",eq=contrast=1.08:saturation=1.15:brightness=0.01,unsharp=5:5:0.7:5:5:0.0" if transformative else ""
+            # Use force_original_aspect_ratio=decrease so 16:9 widescreen lyrics/faces are NEVER cropped off on left/right!
             filter_complex = (
                 f"[0:v]{tempo_prefix}fps=30,split=2[vbg][vfg];"
                 "[vbg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,setsar=1[bg];"
-                f"[vfg]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350{color_filter},setsar=1[fg];"
+                f"[vfg]scale=1080:1920:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2{color_filter},setsar=1[fg];"
                 "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[stacked]"
             )
             if escaped_ass:
