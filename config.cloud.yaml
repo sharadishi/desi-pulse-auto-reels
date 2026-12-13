@@ -39,16 +39,15 @@ publishing:
   review_first_count: 0
   auto_publish_after_review: true
   posting_schedule:
-  - '12:00'
-  - '15:00'
-  - '18:00'
-  - '21:00'
+  - 07:00
+  - '13:30'
+  - '19:30'
   content_mix:
-  - ai_business_guide
-  - gta_gaming
+  - dharmik_bhajan
+  - viral_trending
+  - dharmik_bhajan
   - ai_cartoon_story
-  - psychology_facts
-  - livestream_gaming
+  - ai_business_guide
   instagram_api:
     access_token: ''
     instagram_account_id: ''

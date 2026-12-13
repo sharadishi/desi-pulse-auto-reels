@@ -26,22 +26,32 @@ class ViralTrendDetector:
         "review", "explained", "shorts channel", "using claude", "using ai",
         "how i made", "subscribers", "monetization", "faceless", "channel ideas",
         "algorithm", "views hack", "step-by-step", "kaha se laye", "grow a",
-        "make viral", "netflix", "t-series", "sony music", "zeetv", "official music video",
-        "sexy", "hot video", "18+", "nude", "kiss", "ringtone", "bhojpuri", "status video"
+        "make viral", "netflix", "t-series", "bhushan kumar", "sony music", "zeetv",
+        "saregama", "shemaroo", "tips official", "official music video", "abc song",
+        "rhymes", "cocomelon", "littletreehouse", "sexy", "hot video", "18+",
+        "nude", "kiss", "ringtone", "bhojpuri", "status video"
     ]
 
     # Niche-specific search URLs:
     # - sp=EgIwAQ%253D%253D => YouTube Creative Commons (No-Copyright) filter
     # - sp=EgIYAQ%253D%253D => YouTube Short (< 4 min) filter
     NICHE_SEARCH_URLS = {
+        "dharmik_bhajan": [
+            "https://www.youtube.com/results?search_query=mahadev+krishna+hanuman+bhajan+darshan+shorts&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=premanand+ji+maharaj+bhajan+aarti+shorts&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=kedarnath+vrindavan+darshan+bhajan+shorts&sp=EgIwAQ%253D%253D"
+        ],
+        "viral_trending": [
+            "https://www.youtube.com/results?search_query=amazing+viral+facts+india+mind+blowing+shorts&sp=EgIYAQ%253D%253D",
+            "https://www.youtube.com/results?search_query=trending+viral+motivation+india+shorts&sp=EgIwAQ%253D%253D"
+        ],
         "gta_gaming": [
             "https://www.youtube.com/results?search_query=GTA+6+funny+moments+gameplay&sp=EgIYAQ%253D%253D",
             "https://www.youtube.com/results?search_query=GTA+6+police+chase+stunt&sp=EgIYAQ%253D%253D"
         ],
         "livestream_gaming": [
             "https://www.youtube.com/results?search_query=indian+gaming+live+stream+funny+moments+shorts&sp=EgIYAQ%253D%253D",
-            "https://www.youtube.com/results?search_query=gta+rp+india+live+stream+funny+clip&sp=EgIYAQ%253D%253D",
-            "https://www.youtube.com/results?search_query=live+stream+gaming+rage+clutch+clip&sp=EgIYAQ%253D%253D"
+            "https://www.youtube.com/results?search_query=gta+rp+india+live+stream+funny+clip&sp=EgIYAQ%253D%253D"
         ],
         "hindi_comedy": [
             "https://www.youtube.com/results?search_query=hindi+comedy+funny&sp=EgIwAQ%253D%253D",
@@ -50,24 +60,16 @@ class ViralTrendDetector:
         "psychology_facts": [
             "https://www.youtube.com/results?search_query=psychology+facts+hindi&sp=EgIwAQ%253D%253D",
             "https://www.youtube.com/results?search_query=amazing+facts+news+hindi&sp=EgIwAQ%253D%253D"
-        ],
-        "latest_hindi_news": [
-            "https://www.youtube.com/results?search_query=latest+breaking+news+hindi+today+shorts&sp=EgIYAQ%253D%253D",
-            "https://www.youtube.com/results?search_query=aaj+tak+breaking+news+today+shorts&sp=EgIYAQ%253D%253D"
-        ],
-        "tmkoc_comedy": [
-            "https://www.youtube.com/results?search_query=taarak+mehta+ka+ooltah+chashmah+jethalal+funny+shorts&sp=EgIYAQ%253D%253D",
-            "https://www.youtube.com/results?search_query=tmkoc+funny+scenes+jethalal+bhide+shorts&sp=EgIYAQ%253D%253D"
         ]
     }
 
     DAILYMOTION_QUERIES = {
+        "dharmik_bhajan": ["mahadev+shiv+bhajan", "shri+krishna+bhajan", "hanuman+bhajan+aarti"],
+        "viral_trending": ["amazing+facts+hindi", "viral+amazing+shorts", "trending+india+facts"],
         "gta_gaming": ["GTA+6+gameplay", "GTA+6+police+chase+stunt"],
         "livestream_gaming": ["gaming+funny+moments", "GTA+funny+moments"],
         "hindi_comedy": ["hindi+comedy+funny", "desi+comedy+shorts"],
-        "psychology_facts": ["psychology+facts+hindi", "amazing+facts+hindi"],
-        "latest_hindi_news": ["hindi+latest+news", "breaking+news+india+hindi"],
-        "tmkoc_comedy": ["taarak+mehta+jethalal+funny", "taarak+mehta+comedy+scene"]
+        "psychology_facts": ["psychology+facts+hindi", "amazing+facts+hindi"]
     }
 
     @classmethod
@@ -192,6 +194,13 @@ class ViralTrendDetector:
                 ],
                 "tmkoc_comedy": [
                     {"title": "Taarak Mehta Jethalal Funny Scene Clip", "views": 650000, "uploader": "TMKOCClips"}
+                ],
+                "dharmik_bhajan": [
+                    {"title": "Har Har Mahadev Morning Darshan & Bhajan", "views": 950000, "uploader": "BhaktiPulse"},
+                    {"title": "Shri Krishna Bhajan Peace & Blessings", "views": 880000, "uploader": "SanatanVibes"}
+                ],
+                "viral_trending": [
+                    {"title": "Top Viral Mind Blowing Facts Trending Today", "views": 720000, "uploader": "TrendingIndia"}
                 ],
                 "gta_gaming": [
                     {"title": "GTA 6 Florida Man NPC Attacks Police With Gator!", "views": 450000, "uploader": "ViceCityHub"},

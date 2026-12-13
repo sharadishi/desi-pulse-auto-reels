@@ -108,25 +108,28 @@ class GrowthEngine:
 
     @staticmethod
     def _detect_top_niche(posts: List[Dict[str, Any]]) -> str:
-        # Only track copyright-safe niches for automatic prime-time boosting
+        # Track top copyright-safe & dharmik/viral niches
         scores = {
+            "dharmik_bhajan": 0,
+            "viral_trending": 0,
             "ai_business_guide": 0,
-            "gta_gaming": 0,
             "ai_cartoon_story": 0,
             "psychology_facts": 0,
-            "livestream_gaming": 0
+            "gta_gaming": 0,
         }
         for p in posts:
             cap = (p.get("caption") or "").lower()
             eng = 1 + p.get("like_count", 0) + (p.get("comments_count", 0) * 3)
-            if "#businessguide" in cap or "#startupindia" in cap or "#sideincome" in cap or "#personalbranding" in cap:
+            if "#mahadev" in cap or "#bhajan" in cap or "#dharmikreels" in cap or "#jaishrikrishna" in cap:
+                scores["dharmik_bhajan"] += eng
+            elif "#viralreels" in cap or "#trendingindia" in cap:
+                scores["viral_trending"] += eng
+            elif "#businessguide" in cap or "#startupindia" in cap or "#sideincome" in cap or "#personalbranding" in cap:
                 scores["ai_business_guide"] += eng
             elif "#animationstory" in cap or "#animatedstory" in cap:
                 scores["ai_cartoon_story"] += eng
             elif "#psychologyfacts" in cap or "psychology" in cap:
                 scores["psychology_facts"] += eng
-            elif "#livestreamclips" in cap or "live stream" in cap:
-                scores["livestream_gaming"] += eng
             elif "#gta6" in cap:
                 scores["gta_gaming"] += eng
         return max(scores, key=scores.get)
@@ -194,6 +197,8 @@ class GrowthEngine:
             return {"success": False, "error": "Missing token or media_id"}
 
         cta_map = {
+            "dharmik_bhajan": "Comment mein 'HAR HAR MAHADEV' ya 'JAI SHRI KRISHNA' likhein! Follow @desi.pulse09 for daily bhajans & darshan!",
+            "viral_trending": "Aapki is par kya rai hai? Comment 'MORE' & follow @desi.pulse09 daily!",
             "ai_business_guide": "Comment 'GUIDE' & follow @desi.pulse09 for daily business & income ideas!",
             "ai_cartoon_story": "Save this story & follow @desi.pulse09 for daily moral animations!",
             "gta_gaming": "Comment 'GTA6' for the full map & follow @desi.pulse09 for daily GTA 6 clips!",

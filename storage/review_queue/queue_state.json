@@ -1518,33 +1518,62 @@
       "published_at": "2026-12-13T05:21:11.467886"
     },
     {
-      "id": "clip_1797142107_60",
-      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/gta_gaming_20261213_060755_2.mp4",
+      "id": "clip_1797159630_60",
+      "clip_path": "C:\\Users\\Sharad\\automation\\storage\\clips\\dharmik_bhajan_20261213_162932_1.mp4",
       "metadata": {
-        "hook": "GTA 6 Viral Gameplay Moment",
-        "caption": "GTA 6 gameplay realism is next level!\nVia @jacob4u_ | @desi.pulse09\nComment 'GTA6' & follow daily!",
-        "caption_length": 98,
+        "hook": "Hanuman Ji Har Sankat Door Karenge",
+        "caption": "Aaj ka din shubh ho! Share with someone who needs blessings.\nVia @ShriMarg | @desi.pulse09\nFollow @desi.pulse09 for daily bhajan & darshan!",
+        "caption_length": 139,
         "hashtags": [
-          "#GTA6",
-          "#GTAVI",
-          "#GTA6Clips",
-          "#ViceCity",
-          "#GamingReels"
+          "#Mahadev",
+          "#HarHarMahadev",
+          "#Bhajan",
+          "#DharmikReels",
+          "#SanatanDharma"
         ],
-        "full_post": "GTA 6 gameplay realism is next level!\nVia @jacob4u_ | @desi.pulse09\nComment 'GTA6' & follow daily!\n\n#GTA6 #GTAVI #GTA6Clips #ViceCity #GamingReels",
+        "full_post": "Aaj ka din shubh ho! Share with someone who needs blessings.\nVia @ShriMarg | @desi.pulse09\nFollow @desi.pulse09 for daily bhajan & darshan!\n\n#Mahadev #HarHarMahadev #Bhajan #DharmikReels #SanatanDharma",
         "seo_keywords": [
-          "gta_gaming",
-          "gta_gaming",
+          "dharmik_bhajan",
+          "dharmik_bhajan",
           "Instagram Reels",
           "Viral"
         ]
       },
-      "streamer_handle": "jacob4u_",
-      "event_type": "gta_gaming",
-      "created_at": "2026-12-13T06:08:27.375344",
+      "streamer_handle": "ShriMarg",
+      "event_type": "dharmik_bhajan",
+      "created_at": "2026-12-13T16:30:30.344899",
       "status": "PUBLISHED",
-      "instagram_media_id": "17928741240451858",
-      "published_at": "2026-12-13T06:09:01.844954"
+      "instagram_media_id": "18135795688917987",
+      "published_at": "2026-12-13T16:31:49.222085"
+    },
+    {
+      "id": "clip_1797159773_61",
+      "clip_path": "C:\\Users\\Sharad\\automation\\storage\\clips\\dharmik_bhajan_20261213_163202_3.mp4",
+      "metadata": {
+        "hook": "Aaj Ka Shubh Bhajan & Ashirwad",
+        "caption": "Jai Shri Krishna! Dil ko sukoon dene wala bhajan.\nVia @ShriShyamBagichi(\u0936\u094d\u0930\u0940\u0936\u094d\u092f\u093e\u092e\u092c\u0917\u0940\u091a\u0940) | @desi.pulse09\nFollow @desi.pulse09 for daily bhajan & darshan!",
+        "caption_length": 152,
+        "hashtags": [
+          "#Bholenath",
+          "#Kedarnath",
+          "#ShivBhajan",
+          "#Aarti",
+          "#BhaktiStatus"
+        ],
+        "full_post": "Jai Shri Krishna! Dil ko sukoon dene wala bhajan.\nVia @ShriShyamBagichi(\u0936\u094d\u0930\u0940\u0936\u094d\u092f\u093e\u092e\u092c\u0917\u0940\u091a\u0940) | @desi.pulse09\nFollow @desi.pulse09 for daily bhajan & darshan!\n\n#Bholenath #Kedarnath #ShivBhajan #Aarti #BhaktiStatus",
+        "seo_keywords": [
+          "dharmik_bhajan",
+          "dharmik_bhajan",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "ShriShyamBagichi(\u0936\u094d\u0930\u0940\u0936\u094d\u092f\u093e\u092e\u092c\u0917\u0940\u091a\u0940)",
+      "event_type": "dharmik_bhajan",
+      "created_at": "2026-12-13T16:32:53.872958",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18133003447869090",
+      "published_at": "2026-12-13T16:34:07.098518"
     }
   ]
 }

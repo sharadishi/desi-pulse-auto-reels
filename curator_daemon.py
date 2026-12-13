@@ -29,11 +29,11 @@ from core.image_post_generator import MeaningfulImagePostGenerator, LIFE_WISDOM_
 from core.story_reel_studio import StoryReelStudio
 
 DAILY_SLOTS = [
-    {"slot_id": 1, "time": "10:00", "niche": "ai_business_guide", "title": "Original AI Business & Income Guide"},
-    {"slot_id": 2, "time": "13:00", "niche": "gta_gaming", "title": "GTA 6 Viral Highlight"},
-    {"slot_id": 3, "time": "16:00", "niche": "ai_cartoon_story", "title": "Original AI Cartoon Moral Story"},
-    {"slot_id": 4, "time": "19:00", "niche": "psychology_facts", "title": "Psychology & Viral Facts"},
-    {"slot_id": 5, "time": "21:30", "niche": "livestream_gaming", "title": "Live Stream Gaming Clip"}
+    {"slot_id": 1, "time": "07:00", "niche": "dharmik_bhajan", "title": "Morning Dharmik & Bhajan Reel"},
+    {"slot_id": 2, "time": "13:30", "niche": "viral_trending", "title": "Viral Trending India Reel"},
+    {"slot_id": 3, "time": "19:30", "niche": "dharmik_bhajan", "title": "Evening Bhajan & Darshan Reel"},
+    {"slot_id": 4, "time": "13:30", "niche": "ai_cartoon_story", "title": "Original AI Moral Story Reel"},
+    {"slot_id": 5, "time": "19:30", "niche": "ai_business_guide", "title": "Original AI Business Guide Reel"}
 ]
 
 def _infer_seo_key(niche: str, title: str) -> str:
@@ -109,7 +109,7 @@ def generate_daily_reels(
 
     if forced_niche:
         matching = [s for s in DAILY_SLOTS if s["niche"] == forced_niche]
-        slots_to_run = matching if matching else [DAILY_SLOTS[0]]
+        slots_to_run = matching[:max_clips] if matching else [DAILY_SLOTS[0]]
     elif max_clips >= len(DAILY_SLOTS):
         slots_to_run = DAILY_SLOTS
     else:
@@ -387,7 +387,7 @@ if __name__ == "__main__":
     parser.add_argument("--publish", action="store_true", help="Immediately publish rendered clips/images to Instagram")
     parser.add_argument("--post-image", action="store_true", help="Generate and publish a meaningful life-wisdom Image post")
     parser.add_argument("--count", type=int, default=1, help="Number of rotating niche Reels to process (1-5)")
-    parser.add_argument("--niche", default=None, choices=["ai_business_guide", "gta_gaming", "ai_cartoon_story", "psychology_facts", "livestream_gaming", "hindi_comedy", "tmkoc_comedy", "latest_hindi_news"], help="Run a specific niche")
+    parser.add_argument("--niche", default=None, choices=["dharmik_bhajan", "viral_trending", "ai_business_guide", "ai_cartoon_story", "psychology_facts", "gta_gaming", "livestream_gaming", "hindi_comedy"], help="Run a specific niche")
     args = parser.parse_args()
 
     if args.post_image:

@@ -263,8 +263,9 @@ class StoryReelStudio:
             except Exception:
                 used = []
         available = [s for s in pool if s["id"] not in used]
+        topic_prefix = "bg_" if "business" in topic else "cs_"
         if not available:
-            used = [u for u in used if not u.startswith(topic[:2])]
+            used = [u for u in used if not u.startswith(topic_prefix)]
             available = pool
         chosen = available[0]
         used.append(chosen["id"])

@@ -147,14 +147,14 @@ class TestGTA6Pipeline(unittest.TestCase):
                     bf.write(state_backup)
 
     def test_mixed_niches_seo_package(self):
-        """Test SEO packages for all 6 mixed niches."""
+        """Test SEO packages for Dharmik/Bhajan, Viral Trending, and Gaming niches."""
         for niche in [
-            "gta_gaming",
-            "latest_hindi_news",
+            "dharmik_bhajan",
+            "viral_trending",
             "psychology_facts",
-            "tmkoc_comedy",
-            "hindi_comedy",
-            "livestream_gaming"
+            "gta_gaming",
+            "livestream_gaming",
+            "hindi_comedy"
         ]:
             with self.subTest(niche=niche):
                 pkg = InstagramSEOEngine.generate_viral_seo_package(niche, "TestCreator")
@@ -189,21 +189,32 @@ class TestGTA6Pipeline(unittest.TestCase):
             os.remove(out_img)
 
     def test_story_reel_studio_prompt_pack(self):
-        """Test StoryReelStudio script library & prompt generation."""
+        """Test StoryReelStudio script library rotation & prompt generation."""
         from core.story_reel_studio import StoryReelStudio, STORY_SCRIPTS
         self.assertGreaterEqual(len(STORY_SCRIPTS["cartoon_story"]), 4)
         self.assertGreaterEqual(len(STORY_SCRIPTS["business_guide"]), 4)
         studio = StoryReelStudio(self.config, brand_handle="desi.pulse09")
-        script = studio.pick_script("business_guide")
-        pack_path = studio.export_prompt_pack(script, "business_guide")
-        self.assertTrue(os.path.exists(pack_path))
-        with open(pack_path, "r", encoding="utf-8") as f:
-            txt = f.read()
-        self.assertIn("DEEPSEEK", txt)
-        self.assertIn("WEAVY AI", txt)
-        self.assertIn("SPEECHMA", txt)
-        if os.path.exists(pack_path):
-            os.remove(pack_path)
+        used_backup = None
+        if os.path.exists(studio.used_file):
+            with open(studio.used_file, "r", encoding="utf-8") as bf:
+                used_backup = bf.read()
+        try:
+            s1 = studio.pick_script("business_guide")
+            s2 = studio.pick_script("business_guide")
+            self.assertNotEqual(s1["id"], s2["id"])
+            pack_path = studio.export_prompt_pack(s1, "business_guide")
+            self.assertTrue(os.path.exists(pack_path))
+            with open(pack_path, "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn("DEEPSEEK", txt)
+            self.assertIn("WEAVY AI", txt)
+            self.assertIn("SPEECHMA", txt)
+            if os.path.exists(pack_path):
+                os.remove(pack_path)
+        finally:
+            if used_backup is not None:
+                with open(studio.used_file, "w", encoding="utf-8") as bf:
+                    bf.write(used_backup)
 
     def test_cli_help_parses_cleanly(self):
         """Ensure cli.py argparse definitions have no invalid format strings."""

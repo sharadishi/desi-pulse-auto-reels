@@ -106,6 +106,22 @@ LIFE_WISDOM_LIBRARY: List[Dict[str, str]] = [
         "body": "Agar aapki health kharab hai toh duniya ki saari daulat aur success bhi aapko sukoon nahi de sakti.",
         "action": "Roz 30 minute walk/workout aur 7 ghante ki poori neend lo.",
         "tags": "#HealthIsWealth #FitnessMindset #DailyRoutine #SelfCare #LifeLesson"
+    },
+    {
+        "id": "lw_13",
+        "category": "DHARMIK WISDOM",
+        "headline": "KARMA RETURNS EVERYTHING",
+        "body": "Bhagavad Gita sikhata hai: aapka kaam sirf imaandari se karma karna hai. Sahi samay aane par Ishwar sabse behtar fal deta hai.",
+        "action": "Aaj bina kisi swarth ke kisi ek zarooratmand ki madad karein.",
+        "tags": "#BhagavadGita #SanatanDharma #Karma #DharmikThoughts #DesiPulse09"
+    },
+    {
+        "id": "lw_14",
+        "category": "BHAKTI & PEACE",
+        "headline": "START YOUR DAY WITH FAITH",
+        "body": "Jab har rasta band lage, tab Mahadev aur Shri Krishna par bharosa rakho. Bhakti insaan ko har dar se azaad karti hai.",
+        "action": "Subah 5 minute shanti se bhajan sunein aur Ishwar ka dhanyawad karein.",
+        "tags": "#HarHarMahadev #JaiShriKrishna #MorningBhakti #SpiritualPeace #DesiPulse09"
     }
 ]
 

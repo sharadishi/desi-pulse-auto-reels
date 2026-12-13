@@ -2,12 +2,11 @@ name: 24x7 Auto Reels Cloud Publisher
 
 on:
   schedule:
-    # IST = UTC + 5:30 -> 10:00 AM, 1:00 PM, 4:00 PM, 7:00 PM, 9:30 PM IST
-    - cron: '30 4 * * *'
-    - cron: '30 7 * * *'
-    - cron: '30 10 * * *'
-    - cron: '30 13 * * *'
-    - cron: '0 16 * * *'
+    # 3 high-reach peak IST slots/day (avoids 6x/day spam throttling):
+    # 07:00 AM IST (01:30 UTC), 01:30 PM IST (08:00 UTC), 07:30 PM IST (14:00 UTC)
+    - cron: '30 1 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       niche:
@@ -69,8 +68,8 @@ jobs:
           else
             python curator_daemon.py --count 1 --publish
           fi
-          # Once per day on the morning (04:30 UTC / 10:00 AM IST) slot, also publish a Meaningful Wisdom Image Post
-          if [ "${{ github.event.schedule }}" = "30 4 * * *" ]; then
+          # Once per day on the morning (01:30 UTC / 07:00 AM IST) slot, also publish a Meaningful Wisdom Image Post
+          if [ "${{ github.event.schedule }}" = "30 1 * * *" ]; then
             python curator_daemon.py --post-image --publish
           fi
           rm -f storage/youtube_cookies.txt
