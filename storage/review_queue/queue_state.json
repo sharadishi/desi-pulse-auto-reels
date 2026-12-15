@@ -1603,6 +1603,35 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18193258927413776",
       "published_at": "2026-12-15T04:11:24.899960"
+    },
+    {
+      "id": "clip_1797332757_63",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/viral_trending_20261215_110521_2.mp4",
+      "metadata": {
+        "hook": "Aaj Internet Par Yeh Viral Ho Raha Hai",
+        "caption": "Apne dost ko tag karo jise yeh dekhna chahiye!\nVia @mrfactuch | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!",
+        "caption_length": 122,
+        "hashtags": [
+          "#TrendingNow",
+          "#ViralVideo",
+          "#DidYouKnow",
+          "#IndiaReels",
+          "#DailyFacts"
+        ],
+        "full_post": "Apne dost ko tag karo jise yeh dekhna chahiye!\nVia @mrfactuch | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!\n\n#TrendingNow #ViralVideo #DidYouKnow #IndiaReels #DailyFacts",
+        "seo_keywords": [
+          "viral_trending",
+          "viral_trending",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "mrfactuch",
+      "event_type": "viral_trending",
+      "created_at": "2026-12-15T11:05:57.094306",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18067131224531647",
+      "published_at": "2026-12-15T11:06:33.448545"
     }
   ]
 }
