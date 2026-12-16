@@ -669,19 +669,35 @@
       "recent_likes": 21,
       "recent_comments": 12,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-16T21:59:45.928329",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 84,
+      "recent_likes": 22,
+      "recent_comments": 12,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-16T18:29:42.243908",
+    "timestamp": "2026-12-16T21:59:45.928329",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
-    "media_count": 82,
-    "recent_likes": 21,
+    "media_count": 84,
+    "recent_likes": 22,
     "recent_comments": 12,
     "top_niche": "dharmik_bhajan"
   },
   "recent_posts": [
+    {
+      "id": "18139615015814448",
+      "permalink": "https://www.instagram.com/reel/DhBQFBbFBal/",
+      "likes": 2,
+      "comments": 1
+    },
     {
       "id": "18067375703641316",
       "permalink": "https://www.instagram.com/p/DhAoIgcF9vx/",
@@ -705,12 +721,6 @@
       "permalink": "https://www.instagram.com/reel/Dg_ntjRqwgb/",
       "likes": 1,
       "comments": 1
-    },
-    {
-      "id": "18007370316010993",
-      "permalink": "https://www.instagram.com/p/Dg-54DvIGQk/",
-      "likes": 1,
-      "comments": 0
     }
   ]
 }
