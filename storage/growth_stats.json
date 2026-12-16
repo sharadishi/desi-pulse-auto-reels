@@ -659,19 +659,47 @@
       "recent_likes": 23,
       "recent_comments": 12,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-16T18:29:42.243908",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 82,
+      "recent_likes": 21,
+      "recent_comments": 12,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-16T06:52:50.766509",
+    "timestamp": "2026-12-16T18:29:42.243908",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
-    "media_count": 77,
-    "recent_likes": 23,
+    "media_count": 82,
+    "recent_likes": 21,
     "recent_comments": 12,
     "top_niche": "dharmik_bhajan"
   },
   "recent_posts": [
+    {
+      "id": "18067375703641316",
+      "permalink": "https://www.instagram.com/p/DhAoIgcF9vx/",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "18156981319550752",
+      "permalink": "https://www.instagram.com/reel/DhAoDP3qeAw/",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "18123716167769527",
+      "permalink": "https://www.instagram.com/reel/DhAASVChW5v/",
+      "likes": 1,
+      "comments": 1
+    },
     {
       "id": "17917560258669001",
       "permalink": "https://www.instagram.com/reel/Dg_ntjRqwgb/",
@@ -683,24 +711,6 @@
       "permalink": "https://www.instagram.com/p/Dg-54DvIGQk/",
       "likes": 1,
       "comments": 0
-    },
-    {
-      "id": "18480408394184766",
-      "permalink": "https://www.instagram.com/reel/Dg-5yxiuaH4/",
-      "likes": 9,
-      "comments": 1
-    },
-    {
-      "id": "18067131224531647",
-      "permalink": "https://www.instagram.com/reel/Dg94a0IOPKj/",
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "18193258927413776",
-      "permalink": "https://www.instagram.com/reel/Dg9I6VfBhYz/",
-      "likes": 2,
-      "comments": 1
     }
   ]
 }
