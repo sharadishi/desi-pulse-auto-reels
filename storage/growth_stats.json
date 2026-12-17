@@ -679,23 +679,51 @@
       "recent_likes": 22,
       "recent_comments": 12,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-17T14:42:43.854264",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 89,
+      "recent_likes": 23,
+      "recent_comments": 11,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-16T21:59:45.928329",
+    "timestamp": "2026-12-17T14:42:43.854264",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
-    "media_count": 84,
-    "recent_likes": 22,
-    "recent_comments": 12,
+    "media_count": 89,
+    "recent_likes": 23,
+    "recent_comments": 11,
     "top_niche": "dharmik_bhajan"
   },
   "recent_posts": [
     {
+      "id": "18352737811285778",
+      "permalink": "https://www.instagram.com/p/DhCpiB0mxhq/",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "18107114465408619",
+      "permalink": "https://www.instagram.com/reel/DhCpdcLx1vc/",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "17949769182386228",
+      "permalink": "https://www.instagram.com/reel/DhBoJ4pp1rR/",
+      "likes": 1,
+      "comments": 1
+    },
+    {
       "id": "18139615015814448",
       "permalink": "https://www.instagram.com/reel/DhBQFBbFBal/",
-      "likes": 2,
+      "likes": 5,
       "comments": 1
     },
     {
@@ -703,24 +731,6 @@
       "permalink": "https://www.instagram.com/p/DhAoIgcF9vx/",
       "likes": 0,
       "comments": 0
-    },
-    {
-      "id": "18156981319550752",
-      "permalink": "https://www.instagram.com/reel/DhAoDP3qeAw/",
-      "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "18123716167769527",
-      "permalink": "https://www.instagram.com/reel/DhAASVChW5v/",
-      "likes": 1,
-      "comments": 1
-    },
-    {
-      "id": "17917560258669001",
-      "permalink": "https://www.instagram.com/reel/Dg_ntjRqwgb/",
-      "likes": 1,
-      "comments": 1
     }
   ]
 }
