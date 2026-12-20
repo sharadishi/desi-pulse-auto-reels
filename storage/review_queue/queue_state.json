@@ -1881,6 +1881,35 @@
       "status": "PUBLISHED",
       "instagram_media_id": "17913028461328520",
       "published_at": "2026-12-19T13:41:50.184647"
+    },
+    {
+      "id": "clip_1797774815_73",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/viral_trending_20261220_135300_2.mp4",
+      "metadata": {
+        "hook": "Aaj Internet Par Yeh Viral Ho Raha Hai",
+        "caption": "Yeh trending video save karo aur comment mein apni rai do!\nVia @baidhyachessclub9 | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!",
+        "caption_length": 142,
+        "hashtags": [
+          "#FactReels",
+          "#MindBlown",
+          "#ViralContent",
+          "#ShortsIndia",
+          "#Explore"
+        ],
+        "full_post": "Yeh trending video save karo aur comment mein apni rai do!\nVia @baidhyachessclub9 | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!\n\n#FactReels #MindBlown #ViralContent #ShortsIndia #Explore",
+        "seo_keywords": [
+          "viral_trending",
+          "viral_trending",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "baidhyachessclub9",
+      "event_type": "viral_trending",
+      "created_at": "2026-12-20T13:53:35.595806",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18363762028172669",
+      "published_at": "2026-12-20T13:54:14.233496"
     }
   ]
 }
