@@ -1939,6 +1939,29 @@
       "status": "PUBLISHED",
       "instagram_media_id": "17999904989840616",
       "published_at": "2026-12-20T18:06:29.677130"
+    },
+    {
+      "id": "clip_1797873673_75",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/story_cartoon_story_20261221_172043.mp4",
+      "metadata": {
+        "hook": "One Fake Belief Stops Your Success",
+        "caption": "Kaunsi ek purani soch aapko aage badhne se rok rahi hai?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!",
+        "caption_length": 140,
+        "hashtags": [
+          "#AnimationStory",
+          "#MindsetShift",
+          "#SuccessHindi",
+          "#SelfGrowth",
+          "#DesiPulse09"
+        ],
+        "full_post": "Kaunsi ek purani soch aapko aage badhne se rok rahi hai?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!\n\n#AnimationStory #MindsetShift #SuccessHindi #SelfGrowth #DesiPulse09"
+      },
+      "streamer_handle": "desi.pulse09",
+      "event_type": "ai_cartoon_story",
+      "created_at": "2026-12-21T17:21:13.419023",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18115809194610203",
+      "published_at": "2026-12-21T17:21:54.862012"
     }
   ]
 }
