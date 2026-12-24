@@ -849,10 +849,20 @@
       "recent_likes": 7,
       "recent_comments": 14,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-24T15:11:31.353863",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 123,
+      "recent_likes": 7,
+      "recent_comments": 14,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-24T07:40:20.378788",
+    "timestamp": "2026-12-24T15:11:31.353863",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
