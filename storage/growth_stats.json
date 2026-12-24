@@ -829,19 +829,57 @@
       "recent_likes": 8,
       "recent_comments": 13,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-24T07:38:38.182207",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 121,
+      "recent_likes": 8,
+      "recent_comments": 13,
+      "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-24T07:40:20.378788",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 123,
+      "recent_likes": 7,
+      "recent_comments": 14,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-23T19:45:07.462888",
+    "timestamp": "2026-12-24T07:40:20.378788",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
-    "media_count": 120,
-    "recent_likes": 8,
-    "recent_comments": 13,
+    "media_count": 123,
+    "recent_likes": 7,
+    "recent_comments": 14,
     "top_niche": "dharmik_bhajan"
   },
   "recent_posts": [
+    {
+      "id": "18134384134875988",
+      "permalink": "https://www.instagram.com/p/DhUsBOEDWxy/",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "17993854926120450",
+      "permalink": "https://www.instagram.com/reel/DhUr8FshpmP/",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "18204413281401143",
+      "permalink": "https://www.instagram.com/reel/DhTaV4DhnxT/",
+      "likes": 0,
+      "comments": 1
+    },
     {
       "id": "18148499455614916",
       "permalink": "https://www.instagram.com/reel/DhS7zROtaSi/",
@@ -851,24 +889,6 @@
     {
       "id": "18136556035892840",
       "permalink": "https://www.instagram.com/p/DhSGfVCjjyQ/",
-      "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "18113654591252165",
-      "permalink": "https://www.instagram.com/reel/DhSGaPDgClJ/",
-      "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "18026061395730931",
-      "permalink": "https://www.instagram.com/p/DhPi5ReDTSF/",
-      "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "17976336933195691",
-      "permalink": "https://www.instagram.com/reel/DhPi0wOMjpu/",
       "likes": 0,
       "comments": 1
     }
