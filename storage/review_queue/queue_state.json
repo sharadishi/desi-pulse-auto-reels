@@ -2159,6 +2159,35 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18667624480011691",
       "published_at": "2026-12-24T15:12:47.857627"
+    },
+    {
+      "id": "clip_1798185109_83",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/viral_trending_20261225_075121_2.mp4",
+      "metadata": {
+        "hook": "99 Percent Log Yeh Baat Nahi Jaante",
+        "caption": "Last second dekh kar aapka kya reaction tha?\nVia @rs.lakhera | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!",
+        "caption_length": 121,
+        "hashtags": [
+          "#ViralReels",
+          "#TrendingIndia",
+          "#ExplorePage",
+          "#AmazingFacts",
+          "#ReelsIndia"
+        ],
+        "full_post": "Last second dekh kar aapka kya reaction tha?\nVia @rs.lakhera | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!\n\n#ViralReels #TrendingIndia #ExplorePage #AmazingFacts #ReelsIndia",
+        "seo_keywords": [
+          "viral_trending",
+          "viral_trending",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "rs.lakhera",
+      "event_type": "viral_trending",
+      "created_at": "2026-12-25T07:51:49.668010",
+      "status": "PUBLISHED",
+      "instagram_media_id": "17919907344663548",
+      "published_at": "2026-12-25T07:52:24.085613"
     }
   ]
 }
