@@ -879,10 +879,20 @@
       "recent_likes": 4,
       "recent_comments": 14,
       "top_niche": "ai_cartoon_story"
+    },
+    {
+      "timestamp": "2026-12-25T19:30:25.249413",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 126,
+      "recent_likes": 4,
+      "recent_comments": 14,
+      "top_niche": "ai_cartoon_story"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-25T07:52:37.289242",
+    "timestamp": "2026-12-25T19:30:25.249413",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
