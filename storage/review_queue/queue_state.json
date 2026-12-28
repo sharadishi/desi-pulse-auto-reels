@@ -2356,6 +2356,29 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18039212819914484",
       "published_at": "2026-12-28T08:30:55.441338"
+    },
+    {
+      "id": "clip_1798481841_90",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/story_cartoon_story_20261228_181701.mp4",
+      "metadata": {
+        "hook": "Hard Work Alone Fails Without This",
+        "caption": "Kya aap bhi bina tool sharp kiye sirf mehnat kar rahe ho?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!",
+        "caption_length": 141,
+        "hashtags": [
+          "#AnimatedStory",
+          "#SuccessMindset",
+          "#HindiStory",
+          "#SmartWork",
+          "#ViralReels"
+        ],
+        "full_post": "Kya aap bhi bina tool sharp kiye sirf mehnat kar rahe ho?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!\n\n#AnimatedStory #SuccessMindset #HindiStory #SmartWork #ViralReels"
+      },
+      "streamer_handle": "desi.pulse09",
+      "event_type": "ai_cartoon_story",
+      "created_at": "2026-12-28T18:17:21.382334",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18138578788682391",
+      "published_at": "2026-12-28T18:17:55.700713"
     }
   ]
 }

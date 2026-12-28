@@ -1,16 +1,6 @@
 {
   "history": [
     {
-      "timestamp": "2026-12-04T18:32:47.472059",
-      "username": "desi.pulse09",
-      "followers_count": 1,
-      "daily_delta": 0,
-      "media_count": 3,
-      "recent_likes": 5,
-      "recent_comments": 1,
-      "top_niche": "gta_gaming"
-    },
-    {
       "timestamp": "2026-12-05T00:21:01.379562",
       "username": "desi.pulse09",
       "followers_count": 1,
@@ -899,10 +889,20 @@
       "recent_likes": 1,
       "recent_comments": 15,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-28T18:17:00.180479",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 135,
+      "recent_likes": 1,
+      "recent_comments": 15,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-28T08:31:09.218322",
+    "timestamp": "2026-12-28T18:17:00.180479",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
