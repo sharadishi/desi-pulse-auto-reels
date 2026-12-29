@@ -1,16 +1,6 @@
 {
   "history": [
     {
-      "timestamp": "2026-12-04T22:39:57.681760",
-      "username": "desi.pulse09",
-      "followers_count": 1,
-      "daily_delta": 0,
-      "media_count": 6,
-      "recent_likes": 9,
-      "recent_comments": 4,
-      "top_niche": "gta_gaming"
-    },
-    {
       "timestamp": "2026-12-05T08:18:26.998737",
       "username": "desi.pulse09",
       "followers_count": 1,
@@ -899,19 +889,35 @@
       "recent_likes": 1,
       "recent_comments": 15,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2026-12-29T21:00:37.412842",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 138,
+      "recent_likes": 1,
+      "recent_comments": 15,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2026-12-29T16:03:03.668037",
+    "timestamp": "2026-12-29T21:00:37.412842",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,
-    "media_count": 137,
+    "media_count": 138,
     "recent_likes": 1,
     "recent_comments": 15,
     "top_niche": "dharmik_bhajan"
   },
   "recent_posts": [
+    {
+      "id": "17927396886544427",
+      "permalink": "https://www.instagram.com/reel/DhidpKPKI2K/",
+      "likes": 0,
+      "comments": 1
+    },
     {
       "id": "18136498351845474",
       "permalink": "https://www.instagram.com/reel/DhgsrQjs_Pz/",
@@ -933,12 +939,6 @@
     {
       "id": "18039212819914484",
       "permalink": "https://www.instagram.com/reel/DhfE74DiHhV/",
-      "likes": 0,
-      "comments": 1
-    },
-    {
-      "id": "18131889136926326",
-      "permalink": "https://www.instagram.com/reel/DhdMaTPot6Z/",
       "likes": 0,
       "comments": 1
     }
