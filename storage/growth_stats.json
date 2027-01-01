@@ -1,16 +1,6 @@
 {
   "history": [
     {
-      "timestamp": "2026-12-05T13:39:37.825834",
-      "username": "desi.pulse09",
-      "followers_count": 1,
-      "daily_delta": 0,
-      "media_count": 17,
-      "recent_likes": 18,
-      "recent_comments": 12,
-      "top_niche": "tmkoc_comedy"
-    },
-    {
       "timestamp": "2026-12-05T13:41:03.734267",
       "username": "desi.pulse09",
       "followers_count": 1,
@@ -899,10 +889,20 @@
       "recent_likes": 2,
       "recent_comments": 15,
       "top_niche": "dharmik_bhajan"
+    },
+    {
+      "timestamp": "2027-01-01T16:10:54.309036",
+      "username": "desi.pulse09",
+      "followers_count": 2,
+      "daily_delta": 0,
+      "media_count": 145,
+      "recent_likes": 2,
+      "recent_comments": 15,
+      "top_niche": "dharmik_bhajan"
     }
   ],
   "latest": {
-    "timestamp": "2027-01-01T08:42:03.159789",
+    "timestamp": "2027-01-01T16:10:54.309036",
     "username": "desi.pulse09",
     "followers_count": 2,
     "daily_delta": 0,

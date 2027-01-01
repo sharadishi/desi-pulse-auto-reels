@@ -2576,6 +2576,35 @@
       "status": "PUBLISHED",
       "instagram_media_id": "17896850784689900",
       "published_at": "2027-01-01T08:41:48.820241"
+    },
+    {
+      "id": "clip_1798819903_98",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/viral_trending_20270101_161103_2.mp4",
+      "metadata": {
+        "hook": "Last Second Tak Zaroor Dekhna",
+        "caption": "Last second dekh kar aapka kya reaction tha?\nVia @rs.lakhera | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!",
+        "caption_length": 121,
+        "hashtags": [
+          "#ViralReels",
+          "#TrendingIndia",
+          "#ExplorePage",
+          "#AmazingFacts",
+          "#ReelsIndia"
+        ],
+        "full_post": "Last second dekh kar aapka kya reaction tha?\nVia @rs.lakhera | @desi.pulse09\nComment 'MORE' & follow @desi.pulse09 daily!\n\n#ViralReels #TrendingIndia #ExplorePage #AmazingFacts #ReelsIndia",
+        "seo_keywords": [
+          "viral_trending",
+          "viral_trending",
+          "Instagram Reels",
+          "Viral"
+        ]
+      },
+      "streamer_handle": "rs.lakhera",
+      "event_type": "viral_trending",
+      "created_at": "2027-01-01T16:11:43.891023",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18000326033847050",
+      "published_at": "2027-01-01T16:12:19.478393"
     }
   ]
 }
