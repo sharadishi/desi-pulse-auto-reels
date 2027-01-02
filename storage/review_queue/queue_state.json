@@ -2634,6 +2634,29 @@
       "status": "PUBLISHED",
       "instagram_media_id": "18152390689605196",
       "published_at": "2027-01-01T21:07:41.026288"
+    },
+    {
+      "id": "clip_1798876780_100",
+      "clip_path": "/home/runner/work/desi-pulse-auto-reels/desi-pulse-auto-reels/storage/clips/story_cartoon_story_20270102_075925.mp4",
+      "metadata": {
+        "hook": "How Pressure Reveals Who You Are",
+        "caption": "Mushkil waqt mein aap kya bante ho \u2014 Carrot, Egg ya Coffee?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!",
+        "caption_length": 143,
+        "hashtags": [
+          "#LifeLesson",
+          "#AnimatedStory",
+          "#MentalStrength",
+          "#MindsetMatters",
+          "#DesiPulse09"
+        ],
+        "full_post": "Mushkil waqt mein aap kya bante ho \u2014 Carrot, Egg ya Coffee?\nFollow @desi.pulse09 for daily stories & business guides!\nComment 'GUIDE' for more!\n\n#LifeLesson #AnimatedStory #MentalStrength #MindsetMatters #DesiPulse09"
+      },
+      "streamer_handle": "desi.pulse09",
+      "event_type": "ai_cartoon_story",
+      "created_at": "2027-01-02T07:59:40.603605",
+      "status": "PUBLISHED",
+      "instagram_media_id": "18113806583336255",
+      "published_at": "2027-01-02T08:00:14.554610"
     }
   ]
 }
